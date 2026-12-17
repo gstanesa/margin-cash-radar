@@ -33,3 +33,11 @@ The [script](fastenal.py) checks both the balance date and the filing ID because
 Run `python3 history.py` to recalculate the 20 quarters in [quarterly.csv](quarterly.csv) offline. AR means accounts receivable. Net WC is net trade working capital. The file stores whole dollars and Terminal shows millions. For a live download use the same SEC_USER_AGENT setup as Exercise 2 with `history.py --refresh`. The date range is fixed from December 2021 through September 2026.
 
 Compare September 2025 and September 2026. Subtract the older balance from the newer one in each column. The change in payables offsets part of the other two increases. These are changes in balances, not proof that customers paid more slowly.
+
+## Exercise 4 · Sales, cost of sales and gross profit
+
+Run `python3 -B income.py` to replay [income.csv](income.csv) or use the contact setup in Exercise 2 with `income.py --refresh` to download again. Run history.py first if rebuilding the balance file. Both tables use whole USD and match by quarter end and SEC filing ID.
+
+Sales cover a period. Receivables are a snapshot on the last day. For Q1–Q3, filter by start and end to exclude cumulative figures. Q4 is the annual result minus the first nine months, so both filing IDs are stored. Revisions to earlier quarters could affect this residual. Check sales minus cost against gross profit for every row. Divide gross profit by sales for gross margin.
+
+Compare Q3 2026 against Q3 2025 in the [filing](https://www.sec.gov/Archives/edgar/data/815556/000081555626000049/fast-20260930.htm). What might explain faster receivables growth besides overdue payments?

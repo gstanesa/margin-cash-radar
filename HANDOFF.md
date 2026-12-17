@@ -8,7 +8,11 @@ How much extra cash would Fastenal have tied up in inventory and unpaid customer
 
 ## Current status
 
-Gavin calculated $2,725.3 million by hand. The live Python fetch and offline replay matched all three balances for September 30, 2025. history.py pulled 20 quarters into quarterly.csv. September 2025 is the manual anchor. Next compare receivables growth against sales before drawing conclusions about collections.
+Fastenal has 20 quarters of balances and income figures through September 2026. Gavin verified September 2025 net working capital by hand. Live SEC extraction and offline replay passed the gross profit identity for all 20 quarters. Q3 sales grew 15.5% year over year versus 19.9% for ending receivables. Management cites larger customers with longer payment terms. This does not establish late payment.
+
+## Review checkpoint
+
+Claude should inspect income.py, income.csv and quarterly.csv for period selection and independent Q4 verification. Muse should track this milestone and plan one short next session on average receivables relative to sales. Neither review has been confirmed yet.
 
 ## First session
 
