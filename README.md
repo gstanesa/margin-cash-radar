@@ -27,3 +27,9 @@ SEC_USER_AGENT='Your Name you@example.com' python3 fastenal.py --refresh
 ```
 
 The [script](fastenal.py) checks both the balance date and the filing ID because later reports can repeat the same balance. It saves the three rows only after the total matches. See [the handoff](HANDOFF.md) for the next exercise.
+
+## Exercise 3 · Five years of balances
+
+Run `python3 history.py` to recalculate the 20 quarters in [quarterly.csv](quarterly.csv) offline. AR means accounts receivable. Net WC is net trade working capital. The file stores whole dollars and Terminal shows millions. For a live download use the same SEC_USER_AGENT setup as Exercise 2 with `history.py --refresh`. The date range is fixed from December 2021 through September 2026.
+
+Compare September 2025 and September 2026. Subtract the older balance from the newer one in each column. The change in payables offsets part of the other two increases. These are changes in balances, not proof that customers paid more slowly.

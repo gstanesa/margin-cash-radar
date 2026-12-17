@@ -8,7 +8,7 @@ How much extra cash would Fastenal have tied up in inventory and unpaid customer
 
 ## Current status
 
-Gavin calculated $2,725.3 million by hand. The live Python fetch and offline replay matched all three balances for September 30, 2025. Next, retrieve September 2024 from its own filing and explain the change by component. Only one quarter has been verified.
+Gavin calculated $2,725.3 million by hand. The live Python fetch and offline replay matched all three balances for September 30, 2025. history.py pulled 20 quarters into quarterly.csv. September 2025 is the manual anchor. Next compare receivables growth against sales before drawing conclusions about collections.
 
 ## First session
 
