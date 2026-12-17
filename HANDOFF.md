@@ -8,7 +8,7 @@ How much extra cash would Fastenal have tied up in inventory and unpaid customer
 
 ## Current status
 
-Planning only. Fastenal is provisional. Its public filings report net trade working capital. We have not validated automated extraction. Grainger is an optional comparison. No private company data, credentials or paid model calls. No live chat or automatic sync between assistants.
+Fastenal is the first case study. The [manual exercise](README.md) is ready. Automated extraction is still unverified. Grainger is an optional comparison. No private company data, credentials or paid model calls. No live chat or automatic sync between assistants.
 
 ## First session
 
