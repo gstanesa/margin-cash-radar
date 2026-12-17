@@ -16,4 +16,14 @@ Add receivables and inventory, then subtract payables. Why subtract supplier bil
 
 Check your total against “Trade working capital, net” in the filing. This is the amount tied up on one date. To measure the change, repeat the calculation for September 30, 2024 using the working capital comparison table and subtract the earlier total.
 
-Next, compare the three original balances with SEC Company Facts using Python. Keep the filing identifier, dates and units with every value. See [the project handoff](HANDOFF.md) for the roadmap.
+## Exercise 2 · Check your answer with Python
+
+Run `python3 fastenal.py` from this folder. It reads [three saved SEC records](fastenal_q3_2025.json). Find each `val` (whole dollars) and divide by one million to compare with the filing. The expected total is used only after the calculation.
+
+To download the records again, replace the example contact with your own in Terminal. No extra packages are needed.
+
+```sh
+SEC_USER_AGENT='Your Name you@example.com' python3 fastenal.py --refresh
+```
+
+The [script](fastenal.py) checks both the balance date and the filing ID because later reports can repeat the same balance. It saves the three rows only after the total matches. See [the handoff](HANDOFF.md) for the next exercise.

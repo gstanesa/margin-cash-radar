@@ -8,7 +8,7 @@ How much extra cash would Fastenal have tied up in inventory and unpaid customer
 
 ## Current status
 
-Fastenal is the first case study. The [manual exercise](README.md) is ready. Automated extraction is still unverified. Grainger is an optional comparison. No private company data, credentials or paid model calls. No live chat or automatic sync between assistants.
+Gavin calculated $2,725.3 million by hand. The live Python fetch and offline replay matched all three balances for September 30, 2025. Next, retrieve September 2024 from its own filing and explain the change by component. Only one quarter has been verified.
 
 ## First session
 
