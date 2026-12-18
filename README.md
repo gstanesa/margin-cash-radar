@@ -57,7 +57,7 @@ Browser SSO failed. SYSADMIN lacked schema creation rights, so the database owne
 
 COMPUTE_WH was X-Small with 60-second auto-suspend. We confirmed suspension after the comparison. The successful build and comparison shared one resume under a minute. Estimated compute was about 0.017 credits assuming [Gen1 pricing](https://docs.snowflake.com/en/user-guide/warehouses-overview). Metering ended before suspension. Exact run credits remain unconfirmed. The 30-second limit applies to each statement.
 
-From dbt/, set DBT_PROFILES_DIR to the directory containing your private profiles.yml and supply SF_ACCOUNT, SF_USER and SF_ROLE locally. Run `../.venv/bin/python cloud_build.py` with an authorized role. The pinned adapter ignores arbitrary profile session parameters, so this launcher sets and verifies the timeout on each connection and uses one thread. Run the comparison and suspend COMPUTE_WH immediately afterward. Next, reconcile metering and record Gavin’s local check.
+From dbt/, set DBT_PROFILES_DIR to the directory containing your private profiles.yml and supply SF_ACCOUNT, SF_USER and SF_ROLE locally. Run `../.venv/bin/python cloud_build.py` with an authorized role. The pinned adapter ignores arbitrary profile session parameters, so this launcher sets and verifies the timeout on each connection and uses one thread. Run the comparison and suspend COMPUTE_WH immediately afterward. Gavin also confirmed 17 successful local steps in Terminal. Before another cloud run, reconcile metering and provision a dedicated role and local key-pair authentication.
 
 ## Exercise 1 · September 30, 2025
 
@@ -115,3 +115,20 @@ Q4 rows have is_derived=True. Q4 2021 sales are $1,531.9M by subtraction versus 
 Run `python3 -B ratios.py` from this folder. Python loads the two saved CSVs into temporary SQLite tables. Read [ratios.sql](ratios.sql) from top to bottom. The join matches quarter end and filing ID. LAG reads the preceding row in date order. The date check runs first so a missing quarter cannot silently extend the average.
 
 December 2021 has no opening balances in the extract, so only its margin is available. Total sales approximate credit sales and cost of sales approximates purchases. Use the actual days in each quarter. The December 2021 sales exception is documented above.
+
+## Local forecast and historical check
+
+Run `sh run_local.sh` from the repository root with the dependencies above. It builds three DuckDB views, runs 14 tests, then generates [12 scenarios by quarter](outputs/forecast.csv) and [42 historical predictions](outputs/backtest.csv). All passed locally December 18, including the same-day filing rejection and break-even check. See [design locked before scoring](FORECAST.md). Only the original tests have run in Snowflake.
+
+The October 20 cutoff uses the October 19 filing. Base sales growth is 13.53%. For Q4 2026 that implies $2,301.64M sales, $1,020.26M gross profit and $3,066.24M average trade working capital, up $146.84M from Q3. Holding other drivers constant would require reducing projected inventory days by 10.54 from 141.45 to 130.91 to offset that increase. Service impact is unknown. Slower and faster growth imply $11.80M and $281.89M extra respectively.
+
+The one-quarter average absolute funding error of $127.36M is nearly as large as that base increase. Use the scenarios for planning with considerable uncertainty. Errors below are mean absolute errors. Growth and margin use percentage points, the next three columns use days, and average working capital uses USD millions. CSV errors are forecast minus actual.
+
+| Quarters ahead | Cases | Growth | Margin | DSO | DIO | DPO | Average WC |
+|---|---|---|---|---|---|---|---|
+| 1 | 12 | 3.16 | 0.46 | 0.91 | 10.60 | 1.08 | 127.36 |
+| 2 | 11 | 4.29 | 0.49 | 0.86 | 9.53 | 1.12 | 121.82 |
+| 3 | 10 | 5.31 | 0.52 | 0.66 | 8.79 | 1.19 | 114.98 |
+| 4 | 9 | 6.24 | 0.52 | 0.58 | 8.32 | 1.19 | 108.83 |
+
+Different horizons cover different samples. The historical $153M and $243M comparisons are two selected scenarios, not bounds. The four-quarter mean mixes seasons. Both benchmarks now have local regression checks, and sequence and comparison counts allow consecutive additions.

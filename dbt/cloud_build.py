@@ -9,6 +9,8 @@ connect = snowflake.connector.connect
 
 
 def bounded_connect(**kwargs):
+    if kwargs["role"].upper() in {"ACCOUNTADMIN", "SYSADMIN", "SECURITYADMIN"}:
+        raise ValueError("Use a dedicated development role")
     for key, expected in (("database", "MARGIN_CASH_RADAR"), ("schema", "DBT_RADAR"),
                           ("warehouse", "COMPUTE_WH")):
         if kwargs[key].upper() != expected:

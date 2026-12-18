@@ -9,7 +9,7 @@ radar:
       type: snowflake
       account: "{{ env_var('SF_ACCOUNT', 'unset') }}"
       user: "{{ env_var('SF_USER', 'unset') }}"
-      role: "{{ env_var('SF_ROLE', 'SYSADMIN') }}"
+      role: "{{ env_var('SF_ROLE', 'RADAR_DEV') }}"
       authenticator: externalbrowser
       database: MARGIN_CASH_RADAR
       warehouse: COMPUTE_WH
