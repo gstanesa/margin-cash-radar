@@ -52,3 +52,9 @@ checks.py compares sales and gross profit with standalone quarterly columns from
 - [Q4 2025](https://www.sec.gov/Archives/edgar/data/815556/000081555626000003/ex_99112312025earningsrele.htm)
 
 Q4 rows have is_derived=True. Q4 2021 sales are $1,531.9M by subtraction versus $1,531.8M published. Gross profit matches at $712.9M. Rounding is plausible but unconfirmed. Keep the residual for annual consistency and warn only for this specific difference. The September 2021 filing ID is fixed because it predates the balance table. When forecasting use filing dates before the forecast cutoff and keep later comparative data out of model inputs.
+
+## Exercise 5 · SQL cash cycle
+
+Run `python3 -B ratios.py` from this folder. Python loads the two saved CSVs into temporary SQLite tables. Read [ratios.sql](ratios.sql) from top to bottom. The join matches quarter end and filing ID. LAG reads the preceding row in date order. The date check runs first so a missing quarter cannot silently extend the average.
+
+December 2021 has no opening balances in the extract, so only its margin is available. Total sales approximate credit sales and cost of sales approximates purchases. Use the actual days in each quarter. The December 2021 sales exception is documented above.

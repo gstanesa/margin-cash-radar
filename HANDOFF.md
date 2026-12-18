@@ -8,6 +8,8 @@ How much extra cash would Fastenal have tied up in inventory and unpaid customer
 
 ## Current status
 
+December 18: ratios.py runs ratios.sql locally. All 20 quarters matched. The 19 complete cycles include Q3 2025 and Q3 2026, where all eight day metrics matched Excel to two decimals. Next, explain how inventory days drove the change in the cycle.
+
 Fastenal has 20 quarters of balances and income figures through September 2026. Gavin verified September 2025 net working capital by hand. Live SEC extraction and offline replay passed the gross profit identity for all 20 quarters. Q3 sales grew 15.5% year over year versus 19.9% for ending receivables. Management cites larger customers with longer payment terms. This does not establish late payment.
 
 ## Review checkpoint
