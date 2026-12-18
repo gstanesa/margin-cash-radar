@@ -1,4 +1,4 @@
-# Margin and Cash Radar | December 17, 2026 | Kickoff
+# Margin and Cash Radar | December 18, 2026 | Snowflake review
 
 Gavin is learning Python, dbt, Snowflake and Hex. Explain unfamiliar terms and give him one check he can do himself in each 30–60 minute session. Target January 6, 2027.
 
@@ -8,7 +8,9 @@ How much extra cash would Fastenal have tied up in inventory and unpaid customer
 
 ## Current status
 
-December 18: ratios.py runs ratios.sql locally. All 20 quarters matched. The 19 complete cycles include Q3 2025 and Q3 2026, where all eight day metrics matched Excel to two decimals. Next, explain how inventory days drove the change in the cycle.
+Gavin loaded 20 rows per table and queried the Snowflake metrics view. The Q3 day metrics agree with the completed Excel workbook. See README for the workbook links and dollar analysis. The published SQL uses the exact prior-year date instead of a four-row offset to avoid comparing the wrong quarters if a row is missing. A local DuckDB replay with adapted date syntax and table names returned 20 distinct quarters, 19 cycles and 15 year-over-year comparisons. The revised script still needs a Snowflake replay.
+
+Claude should check filing matches, Q4 residuals, signs and units. Derived Q4 2021 sales exceed the release by $100,000. Keep that exception visible. Muse should track review findings and the next milestone. dbt adapters are installed locally. Models and automated tests come next, before forecasting.
 
 Fastenal has 20 quarters of balances and income figures through September 2026. Gavin verified September 2025 net working capital by hand. Live SEC extraction and offline replay passed the gross profit identity for all 20 quarters. Q3 sales grew 15.5% year over year versus 19.9% for ending receivables. Management cites larger customers with longer payment terms. This does not establish late payment.
 

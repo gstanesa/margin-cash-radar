@@ -1,0 +1,9 @@
+.bootstrap/
+.venv/
+__pycache__/
+*.inspect.ndjson
+.env
+profiles.yml
+target/
+dbt_packages/
+logs/

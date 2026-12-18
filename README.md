@@ -2,6 +2,25 @@
 
 How much additional cash would Fastenal need to support sales growth through inventory and customer credit? The first step is checking one historical quarter by hand before automating the calculation.
 
+## Q3 2026 finding
+
+Fastenal's cash conversion cycle fell from 167.34 to 149.52 days year over year. Inventory days fell by 17.00, more than offsetting the rise in collection days.
+
+At Q3 2026 sales and cost levels, how much less average trade working capital did Fastenal need compared with keeping Q3 2025 days unchanged?
+
+| Driver | Estimated funding avoided, USD millions |
+| --- | ---: |
+| Receivables | −43.92 |
+| Inventory | +250.93 |
+| Payables | +36.40 |
+| **Net** | **+243.41** |
+
+Multiply the change in collection days by daily sales and the changes in inventory and supplier days by daily cost of sales. More supplier days reduce funding needs. Cost of sales approximates purchases. Calculate with unrounded ratios. This comparison estimates average investment relative to a hypothetical baseline. Actual quarter-end trade working capital rose from $2,725.3M to $2,946.0M as the business grew. The estimate does not measure cash inflow.
+
+[Practice workbook](outputs/lesson-05/Fastenal.xlsx) · [Completed Excel calculations](outputs/lesson-05/Fastenal-Completed.xlsx) · [Snowflake view and analysis](snowflake_metrics.sql)
+
+Use the existing MARGIN_CASH_RADAR database with RAW and ANALYTICS schemas. Follow the import notes in the SQL file, then run its statements in order. The first quarter lacks an opening balance, so 20 quarters yield 19 complete cycles and 15 annual comparisons.
+
 ## Exercise 1 · September 30, 2025
 
 Open [Fastenal’s quarterly filing](https://www.sec.gov/Archives/edgar/data/815556/000081555625000119/fast-20250930.htm). Find the consolidated balance sheets and use the September 30, 2025 column. Write the amounts in millions of dollars.
