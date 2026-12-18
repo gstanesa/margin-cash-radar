@@ -9,3 +9,7 @@ dbt_packages/
 logs/
 .user.yml
 *.duckdb*
+
+*.p8
+*.pem
+.env.*

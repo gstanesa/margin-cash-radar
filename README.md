@@ -4,6 +4,8 @@ How much additional cash would Fastenal need to support sales growth through inv
 
 ## Q3 2026 finding
 
+The two benchmarks imply roughly **$153M to $243M less average funding required** at Q3 2026 volume. Actual average investment rose $191.15M year over year.
+
 Fastenal's cash conversion cycle fell from 167.34 to 149.52 days year over year. Inventory days fell by 17.00, more than offsetting the rise in collection days.
 
 At Q3 2026 sales and cost levels, how much less average trade working capital did Fastenal need compared with keeping Q3 2025 days unchanged?
@@ -25,7 +27,7 @@ Use the existing MARGIN_CASH_RADAR database with RAW and ANALYTICS schemas. Foll
 
 The live Snowflake view returned 20 unique quarters, 19 cycles and 15 complete year-over-year comparisons. The first five annual results are empty because the first quarter lacks an opening balance and four earlier quarters are needed for comparison. All eight day measures matched Excel C19:D22 at two decimals. [Replay check](snowflake_replay.sql) · [Gavin’s notes](LEARNING.md)
 
-The **roughly $243M** difference depends on the comparison period. Using the simple mean of each day ratio from Q3 2025 through Q2 2026 instead gives **roughly $153M** at the same Q3 2026 sales and costs. Actual average trade working capital rose from $2,728.25M to $2,919.40M. Inventory explains more than the entire net difference because receivables offset part of it. Supplier timing, price and product mix may affect the ratios. The analysis cannot establish faster physical turnover or cash savings.
+The **$243.41M** difference depends on the comparison period. Using the simple mean of each day ratio from Q3 2025 through Q2 2026 instead gives **$153.49M** at the same Q3 2026 sales and costs. Actual average trade working capital rose from $2,728.25M to $2,919.40M. Inventory explains more than the entire net difference because receivables offset part of it. Supplier timing, price and product mix may affect the ratios. The analysis cannot establish faster physical turnover or cash savings.
 
 ## Run the three dbt models locally
 
@@ -42,7 +44,20 @@ cp -n profiles.example.yml profiles.yml
 
 The two staging views standardize balance and income fields. The [metrics view](dbt/models/quarterly_metrics.sql) joins on quarter and filing ID and finds the prior quarter by date. [Definitions](dbt/models/schema.yml) describe the formulas and limits. The workbook check reads cached results and independently scales the prior balances. D29 contains the inventory component only. The full net check runs in Python and SQL.
 
-All three local views built and all 14 tests passed. The Snowflake target parsed locally. Running dbt against Snowflake remains open. For an authorized cloud run, configure SF_ACCOUNT, SF_USER and SF_ROLE locally with browser authentication and access to RAW and a separate DBT_RADAR schema. Use one thread, a 30-second statement timeout and an X-Small warehouse. Suspend COMPUTE_WH after use. A timeout limits individual statements, not total credits.
+## Snowflake comparison
+
+On December 18, all three views built and all 14 tests passed in both DuckDB and Snowflake. The [read-only comparison](snowflake_compare.sql) found zero differing rows against the unchanged ANALYTICS view. We checked 20 distinct quarters, 19 complete cycles and 15 year-over-year comparisons. Gross profit, working capital and cycle arithmetic passed. All eight Q3 day values matched Excel at two decimals.
+
+| Quarter | Collection | Inventory | Payables | Cash cycle |
+| --- | ---: | ---: | ---: | ---: |
+| Q3 2025 | 57.61 | 135.90 | 26.17 | 167.34 |
+| Q3 2026 | 59.25 | 118.90 | 28.63 | 149.52 |
+
+Browser SSO failed. SYSADMIN lacked schema creation rights, so the database owner (ACCOUNTADMIN) ran the build in DBT_RADAR. No grants changed. The temporary key was removed and its empty slot verified. The local private key and profile for this run were deleted. Set up a narrower role and durable local authentication before repeating.
+
+COMPUTE_WH was X-Small with 60-second auto-suspend. We confirmed suspension after the comparison. The successful build and comparison shared one resume under a minute. Estimated compute was about 0.017 credits assuming [Gen1 pricing](https://docs.snowflake.com/en/user-guide/warehouses-overview). Metering ended before suspension. Exact run credits remain unconfirmed. The 30-second limit applies to each statement.
+
+From dbt/, set DBT_PROFILES_DIR to the directory containing your private profiles.yml and supply SF_ACCOUNT, SF_USER and SF_ROLE locally. Run `../.venv/bin/python cloud_build.py` with an authorized role. The pinned adapter ignores arbitrary profile session parameters, so this launcher sets and verifies the timeout on each connection and uses one thread. Run the comparison and suspend COMPUTE_WH immediately afterward. Next, reconcile metering and record Gavin’s local check.
 
 ## Exercise 1 · September 30, 2025
 

@@ -12,7 +12,20 @@ Live Snowflake replay against the existing view passed December 18. The exact pr
 
 At Q3 2026 volume, the prior-year baseline implies $243.41M less average funding required (AR −43.92, inventory +250.93, AP +36.40). The previous four quarters’ mean days give $153.49M. Actual average investment rose $191.15M. Pricing, mix and payment timing remain possible explanations. Keep the Q4 2021 $100,000 sales difference open. Rounding is unconfirmed.
 
-Three dbt views and 14 tests passed locally using DuckDB. The cloud profile parsed, but dbt itself has not run against Snowflake. Next, verify cloud role and browser authentication, then compare the isolated DBT_RADAR build to the existing view. See LEARNING.md for Gavin’s explain-back.
+On December 18, all three views built and all 14 tests passed in both DuckDB and Snowflake. The [read-only comparison](snowflake_compare.sql) found zero differing rows against the unchanged ANALYTICS view. We checked 20 distinct quarters, 19 complete cycles and 15 year-over-year comparisons. Gross profit, working capital and cycle arithmetic passed. All eight Q3 day values matched Excel at two decimals.
+
+| Quarter | Collection | Inventory | Payables | Cash cycle |
+| --- | ---: | ---: | ---: | ---: |
+| Q3 2025 | 57.61 | 135.90 | 26.17 | 167.34 |
+| Q3 2026 | 59.25 | 118.90 | 28.63 | 149.52 |
+
+Browser SSO failed. SYSADMIN lacked schema creation rights, so the database owner (ACCOUNTADMIN) ran the build in DBT_RADAR. No grants changed. The temporary key was removed and its empty slot verified. The local private key and profile for this run were deleted. Set up a narrower role and durable local authentication before repeating.
+
+COMPUTE_WH was X-Small with 60-second auto-suspend. We confirmed suspension after the comparison. The successful build and comparison shared one resume under a minute. Estimated compute was about 0.017 credits assuming [Gen1 pricing](https://docs.snowflake.com/en/user-guide/warehouses-overview). Metering ended before suspension. Exact run credits remain unconfirmed. The 30-second limit applies to each statement.
+
+Use roughly $153M to $243M less average funding required. Inventory exceeds the net benefit because collections offset part of it. The four-quarter average inventory days were 130.56 versus 135.90 in Q3 2025. Neither benchmark proves physical turnover improved or cash was saved.
+
+Next, reconcile delayed usage and record Gavin’s staging versus metrics explanation after his local check. Forecasting has not started.
 
 Fastenal has 20 quarters of balances and income figures through September 2026. Gavin verified September 2025 net working capital by hand. Live SEC extraction and offline replay passed the gross profit identity for all 20 quarters. Q3 sales grew 15.5% year over year versus 19.9% for ending receivables. Management cites larger customers with longer payment terms. This does not establish late payment.
 
@@ -26,7 +39,7 @@ Use Fastenal’s [September 2025 quarterly filing](https://www.sec.gov/Archives/
 
 ## Later milestones
 
-Build tested SQL models with dbt in Snowflake. Compare a simple forecast with actual outcomes using only information available at each forecast date. Export a snapshot for one Hex scenario page and a short management memo. Keep average investment separate from quarter-end balances. Evaluate cached AI extraction of management explanations before attempting a small read-only agent.
+Compare a simple forecast with actual outcomes using only information available at each forecast date. Export a snapshot for one Hex scenario page and a short management memo. Keep average investment separate from quarter-end balances. Evaluate cached AI extraction of management explanations before attempting a small read-only agent.
 
 ## Roles and handoff
 

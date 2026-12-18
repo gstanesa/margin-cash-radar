@@ -15,5 +15,3 @@ radar:
       warehouse: COMPUTE_WH
       schema: DBT_RADAR
       threads: 1
-      session_parameters:
-        STATEMENT_TIMEOUT_IN_SECONDS: 30
