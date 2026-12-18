@@ -41,3 +41,14 @@ Run `python3 -B income.py` to replay [income.csv](income.csv) or use the contact
 Sales cover a period. Receivables are a snapshot on the last day. For Q1–Q3, filter by start and end to exclude cumulative figures. Q4 is the annual result minus the first nine months, so both filing IDs are stored. Revisions to earlier quarters could affect this residual. Check sales minus cost against gross profit for every row. Divide gross profit by sales for gross margin.
 
 Compare Q3 2026 against Q3 2025 in the [filing](https://www.sec.gov/Archives/edgar/data/815556/000081555626000049/fast-20260930.htm). What might explain faster receivables growth besides overdue payments?
+
+## Independent period checks
+
+checks.py compares sales and gross profit with standalone quarterly columns from Fastenal earnings releases, including the prior-year comparisons in the last three sources.
+
+- [Q4 2021](https://www.sec.gov/Archives/edgar/data/815556/000081555622000003/ex_99112312021earningsrele.htm)
+- [Q4 2023](https://www.sec.gov/Archives/edgar/data/815556/000081555624000002/ex_99112312023earningsrele.htm)
+- [Q3 2025](https://www.sec.gov/Archives/edgar/data/815556/000081555625000116/ex_99109302025earningsrele.htm)
+- [Q4 2025](https://www.sec.gov/Archives/edgar/data/815556/000081555626000003/ex_99112312025earningsrele.htm)
+
+Q4 rows have is_derived=True. Q4 2021 sales are $1,531.9M by subtraction versus $1,531.8M published. Gross profit matches at $712.9M. Rounding is plausible but unconfirmed. Keep the residual for annual consistency and warn only for this specific difference. The September 2021 filing ID is fixed because it predates the balance table. When forecasting use filing dates before the forecast cutoff and keep later comparative data out of model inputs.

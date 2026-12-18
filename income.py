@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 from fastenal import URL
+from checks import check_income
 
 HERE = Path(__file__).parent
 OUTPUT = HERE / "income.csv"
@@ -34,7 +35,7 @@ def quarter(facts, period):
     month = int(end[5:7])
     start = f"{year}-{month - 2:02d}-01"
     result = dict(start=start, date=end, accn=period["accn"], filed=period["filed"],
-                  unit="USD", nine_month_accn="")
+                  unit="USD", is_derived=str(month == 12), nine_month_accn="")
     for name, tag in TAGS.items():
         if month == 12:
             # A 10-K reports the whole year. Remove January through September.
@@ -62,9 +63,7 @@ def main():
         with OUTPUT.open() as source:
             rows = list(csv.DictReader(source))
 
-    if len(rows) != 20 or [(r["date"], r["accn"]) for r in rows] != [
-            (p["date"], p["accn"]) for p in periods]:
-        raise ValueError("Income and balance periods do not match")
+    check_income(rows, periods)
     print("Fastenal | USD millions")
     print("Quarter end      Sales      Cost   Gross profit    Margin")
     for row in rows:

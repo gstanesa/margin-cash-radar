@@ -12,7 +12,7 @@ Fastenal has 20 quarters of balances and income figures through September 2026. 
 
 ## Review checkpoint
 
-Claude should inspect income.py, income.csv and quarterly.csv for period selection and independent Q4 verification. Muse should track this milestone and plan one short next session on average receivables relative to sales. Neither review has been confirmed yet.
+Claude reviewed the extraction. Both scripts now check exact dates. Income checks cover filing links, Q4 flags and seven earnings-release comparisons. Six matched exactly. See README for the Q4 2021 sales exception. Next, compare average receivables relative to sales in Q3 2025 and Q3 2026.
 
 ## First session
 

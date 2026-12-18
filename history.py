@@ -1,5 +1,6 @@
 """Twenty quarter-end balances, as originally filed. All stored values are USD."""
 import csv
+from checks import check_dates
 import sys
 from pathlib import Path
 from fastenal import URL
@@ -52,7 +53,8 @@ if __name__ == "__main__":
         with FILE.open() as source:
             rows = list(csv.DictReader(source))
 
-    if len(rows) != 20 or len({r["accn"] for r in rows}) != 20:
+    check_dates(rows)
+    if len({r["accn"] for r in rows}) != 20:
         raise ValueError("Expected 20 distinct quarterly filings")
     print("Fastenal (USD millions)\nDate                     AR  Inventory   Payables     Net WC")
     for row in rows:
