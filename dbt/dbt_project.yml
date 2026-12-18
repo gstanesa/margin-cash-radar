@@ -1,0 +1,6 @@
+name: radar
+version: '1.0'
+profile: radar
+models:
+  radar:
+    +materialized: view

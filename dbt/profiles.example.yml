@@ -1,0 +1,19 @@
+radar:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: ':memory:'
+      threads: 1
+    cloud:
+      type: snowflake
+      account: "{{ env_var('SF_ACCOUNT', 'unset') }}"
+      user: "{{ env_var('SF_USER', 'unset') }}"
+      role: "{{ env_var('SF_ROLE', 'SYSADMIN') }}"
+      authenticator: externalbrowser
+      database: MARGIN_CASH_RADAR
+      warehouse: COMPUTE_WH
+      schema: DBT_RADAR
+      threads: 1
+      session_parameters:
+        STATEMENT_TIMEOUT_IN_SECONDS: 30

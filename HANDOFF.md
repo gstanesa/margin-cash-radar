@@ -8,15 +8,17 @@ How much extra cash would Fastenal have tied up in inventory and unpaid customer
 
 ## Current status
 
-Gavin loaded 20 rows per table and queried the Snowflake metrics view. The Q3 day metrics agree with the completed Excel workbook. See README for the workbook links and dollar analysis. The published SQL uses the exact prior-year date instead of a four-row offset to avoid comparing the wrong quarters if a row is missing. A local DuckDB replay with adapted date syntax and table names returned 20 distinct quarters, 19 cycles and 15 year-over-year comparisons. The revised script still needs a Snowflake replay.
+Live Snowflake replay against the existing view passed December 18. The exact prior-year join gave 15 comparisons across 20 distinct quarters and 19 cycles. The raw tables matched on 20 quarter and filing pairs. Checks covered quarter dates, USD units, filing dates, gross profit, working capital, cycle arithmetic and 12 date/amount types. All eight Q3 day values matched Excel. COMPUTE_WH was suspended successfully.
 
-Claude should check filing matches, Q4 residuals, signs and units. Derived Q4 2021 sales exceed the release by $100,000. Keep that exception visible. Muse should track review findings and the next milestone. dbt adapters are installed locally. Models and automated tests come next, before forecasting.
+At Q3 2026 volume, the prior-year baseline implies $243.41M less average funding required (AR −43.92, inventory +250.93, AP +36.40). The previous four quarters’ mean days give $153.49M. Actual average investment rose $191.15M. Pricing, mix and payment timing remain possible explanations. Keep the Q4 2021 $100,000 sales difference open. Rounding is unconfirmed.
+
+Three dbt views and 14 tests passed locally using DuckDB. The cloud profile parsed, but dbt itself has not run against Snowflake. Next, verify cloud role and browser authentication, then compare the isolated DBT_RADAR build to the existing view. See LEARNING.md for Gavin’s explain-back.
 
 Fastenal has 20 quarters of balances and income figures through September 2026. Gavin verified September 2025 net working capital by hand. Live SEC extraction and offline replay passed the gross profit identity for all 20 quarters. Q3 sales grew 15.5% year over year versus 19.9% for ending receivables. Management cites larger customers with longer payment terms. This does not establish late payment.
 
 ## Review checkpoint
 
-Claude reviewed the extraction. Both scripts now check exact dates. Income checks cover filing links, Q4 flags and seven earnings-release comparisons. Six matched exactly. See README for the Q4 2021 sales exception. Next, compare average receivables relative to sales in Q3 2025 and Q3 2026.
+Claude reviewed the extraction. Both scripts now check exact dates. Income checks cover filing links, Q4 flags and seven earnings-release comparisons. Six matched exactly. See README for the Q4 2021 sales exception. Claude independently reproduced the net estimate in SQLite.
 
 ## First session
 

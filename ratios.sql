@@ -1,3 +1,4 @@
+-- SQLite only. Used by ratios.py for offline comparison. See dbt/models for the maintained metrics layer.
 -- 1. Pair each balance sheet with the same quarter's income statement.
 WITH joined AS (
     SELECT b.date, b.receivables, b.inventory, b.payables,

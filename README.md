@@ -21,6 +21,29 @@ Multiply the change in collection days by daily sales and the changes in invento
 
 Use the existing MARGIN_CASH_RADAR database with RAW and ANALYTICS schemas. Follow the import notes in the SQL file, then run its statements in order. The first quarter lacks an opening balance, so 20 quarters yield 19 complete cycles and 15 annual comparisons.
 
+## Verification · December 18, 2026
+
+The live Snowflake view returned 20 unique quarters, 19 cycles and 15 complete year-over-year comparisons. The first five annual results are empty because the first quarter lacks an opening balance and four earlier quarters are needed for comparison. All eight day measures matched Excel C19:D22 at two decimals. [Replay check](snowflake_replay.sql) · [Gavin’s notes](LEARNING.md)
+
+The **roughly $243M** difference depends on the comparison period. Using the simple mean of each day ratio from Q3 2025 through Q2 2026 instead gives **roughly $153M** at the same Q3 2026 sales and costs. Actual average trade working capital rose from $2,728.25M to $2,919.40M. Inventory explains more than the entire net difference because receivables offset part of it. Supplier timing, price and product mix may affect the ratios. The analysis cannot establish faster physical turnover or cash savings.
+
+## Run the three dbt models locally
+
+From the repository root, use Python 3.12. The default target reads the two CSVs in memory with DuckDB. It uses no Snowflake credits.
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r dbt/requirements.txt
+.venv/bin/python verify_workbook.py
+cd dbt
+cp -n profiles.example.yml profiles.yml
+../.venv/bin/dbt build --profiles-dir . --target local
+```
+
+The two staging views standardize balance and income fields. The [metrics view](dbt/models/quarterly_metrics.sql) joins on quarter and filing ID and finds the prior quarter by date. [Definitions](dbt/models/schema.yml) describe the formulas and limits. The workbook check reads cached results and independently scales the prior balances. D29 contains the inventory component only. The full net check runs in Python and SQL.
+
+All three local views built and all 14 tests passed. The Snowflake target parsed locally. Running dbt against Snowflake remains open. For an authorized cloud run, configure SF_ACCOUNT, SF_USER and SF_ROLE locally with browser authentication and access to RAW and a separate DBT_RADAR schema. Use one thread, a 30-second statement timeout and an X-Small warehouse. Suspend COMPUTE_WH after use. A timeout limits individual statements, not total credits.
+
 ## Exercise 1 · September 30, 2025
 
 Open [Fastenal’s quarterly filing](https://www.sec.gov/Archives/edgar/data/815556/000081555625000119/fast-20250930.htm). Find the consolidated balance sheets and use the September 30, 2025 column. Write the amounts in millions of dollars.

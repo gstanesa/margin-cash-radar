@@ -1,0 +1,44 @@
+version: 2
+sources:
+  - name: raw
+    database: MARGIN_CASH_RADAR
+    schema: RAW
+    tables:
+      - name: balances
+      - name: income
+models:
+  - name: stg_balances
+    description: Fastenal quarter-end balances in USD, one filing per quarter.
+    columns: &keys
+      - name: quarter_end
+        data_tests: [unique, not_null]
+      - name: filing_id
+        data_tests: [unique, not_null]
+  - name: stg_income
+    description: Standalone quarterly USD flows. Q4 is annual less original nine months and can absorb revisions or rounding.
+    columns: *keys
+  - name: quarterly_metrics
+    description: One quarter per row. Opening values come from the exact previous quarter-end. The earliest quarter lacks averages.
+    columns:
+      - name: quarter_days
+        description: Calendar days from first through last day inclusive, including leap days.
+      - name: gross_margin_pct
+        description: Quarterly gross profit divided by quarterly total sales times 100. Excludes operating expenses. No average balance.
+      - name: avg_ar
+        description: Opening plus closing net receivables divided by two, USD. Misses intraquarter swings.
+      - name: avg_inventory
+        description: Opening plus closing inventory divided by two, USD. Price changes can affect this measure.
+      - name: avg_ap
+        description: Opening plus closing payables divided by two, USD. Sensitive to invoice timing.
+      - name: dso
+        description: Average receivables divided by quarterly sales times calendar days. Total sales approximate credit sales. Cannot establish overdue payments.
+      - name: dio
+        description: Average inventory divided by quarterly cost of sales times calendar days. Price and mix can shift this without faster unit turnover.
+      - name: dpo
+        description: Average payables divided by quarterly cost of sales times calendar days. Cost of sales approximates purchases. Timing can shift the result.
+      - name: ccc
+        description: DSO plus DIO minus DPO for the same quarter, in days. Inherits all three estimates and has no separate denominator.
+      - name: average_wc
+        description: Average receivables plus average inventory minus average payables in USD. No denominator. Two snapshots approximate the quarter, not a cash flow.
+      - name: ending_wc
+        description: Closing receivables plus inventory minus payables in USD at quarter-end. No denominator. Excludes other working capital accounts.
