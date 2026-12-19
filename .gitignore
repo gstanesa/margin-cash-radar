@@ -22,3 +22,5 @@ logs/
 /docs/LINKEDIN_DRAFT.md
 .DS_Store
 *.twbr
+.~*
+/peers/Distributor Draft.twbx

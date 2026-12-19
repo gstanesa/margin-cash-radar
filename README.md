@@ -25,6 +25,20 @@ A financial analytics case study examining **Fastenal's** working capital effici
 
 **Tools & Verification:** Python (SEC EDGAR extraction), Excel (reconciliation), SQL, Snowflake, dbt (3 models, 14 automated tests), Tableau, and Git/GitHub. The original cloud build matched the existing Snowflake view across 20 quarters and eight Excel day values to two decimals. Subsequent benchmark test revisions ran locally only.
 
+## Peer benchmark
+
+| Distributor · 2026 quarter end | Gross margin | Inventory days | Cash conversion cycle (days) |
+|---|---:|---:|---:|
+| Fastenal · Sep 30 | 44.85% | 118.90 | 149.52 |
+| Grainger · Sep 30 | 38.81% | 67.82 | 82.70 |
+| MSC Industrial · Aug 29 | 40.64% | 97.51 | 100.78 |
+
+Fastenal earned the highest gross margin of the three while carrying the most inventory relative to daily cost of sales. Before targeting a peer’s lower inventory days, check whether customers would still receive orders on time.
+
+MSC’s earlier fiscal close and sales of receivables complicate comparisons of collection days. Grainger’s XBRL tag covers current and noncurrent trade payables, but its [balance sheet](https://www.sec.gov/Archives/edgar/data/277135/000027713526000090/gww-20260930.htm) classifies the reported amount as current.
+
+[Explore the 20-quarter comparison, Tableau workbook and sources](peers/README.md)
+
 ## Q3 2026 Working Capital Breakdown
 
 | Metric | Q3 2025 | Q3 2026 | YoY Change |

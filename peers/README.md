@@ -28,10 +28,8 @@ To reconstruct inputs, set SEC_USER_AGENT locally to a descriptive name and cont
 
 ## Tableau inventory scenario
 
-Open [Distributor Comparison.twbx](Distributor%20Comparison.twbx) locally. The three bars in each chart show historical results for the latest quarter per company. The packaged extract and CSV contain that snapshot. The HTML above shows the longer history.
+Download [Distributor Comparison.twbx](Distributor%20Comparison.twbx) and open it in Tableau Desktop. The embedded extract holds the latest quarter for each company. The charts stay fixed while **Inventory days removed** changes the Fastenal scenario.
 
-Move **Inventory days removed** from 5 to 10. In Tableau Desktop the historical bars stayed fixed, Fastenal’s cash cycle fell from 144.52 to 139.52 scenario days and estimated average funding required fell by $73.84M and $147.67M respectively versus actual. Undo restored 5. An initial opening warning said “No data source defined.” Dismissing it allowed the dashboard and slider to work.
+At Fastenal’s Q3 2026 volume, **one inventory day represents $14.77M** ($1,358.6M of cost of sales divided by 92 days). The Q4 forecast uses projected cost of sales of $1,281.38M over 92 days, or **$13.93M per day**.
 
-Each day represents $1,358.6M of Q3 cost of sales divided by 92 days. This differs from the Q4 forecast because that uses projected costs. Before reducing stock, check order fill rates, stockouts and delivery times. The model cannot tell whether customers would still get parts on time.
-
-To regenerate the snapshot with Tableau Hyper API installed, run `python peers/tableau_build.py` from the repository root with the workbook closed.
+Holding other drivers fixed, five fewer days would reduce estimated average funding needs by $73.84M and ten by $147.67M. These scenarios use unrounded daily costs. Check fill rates, stockouts and delivery times before cutting inventory. The financial data alone cannot establish a safe reduction.

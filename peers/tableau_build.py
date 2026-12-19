@@ -1,4 +1,4 @@
-"""Build a separate, frozen comparison workbook from the tested peer export."""
+"""Build a draft only. Use Tableau Save As and verify clean reopen before replacing the release."""
 import csv
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -131,7 +131,7 @@ with TemporaryDirectory() as tmp:
                 ins.add_rows(values)
                 ins.execute()
             assert db.execute_scalar_query('SELECT COUNT(*) FROM "Extract"."Extract"')==3
-    with zipfile.ZipFile(folder/'Distributor Comparison.twbx','w',zipfile.ZIP_DEFLATED) as z:
+    with zipfile.ZipFile(folder/'Distributor Draft.twbx','w',zipfile.ZIP_DEFLATED) as z:
         z.writestr('Distributor Comparison.twb',ET.tostring(W,encoding='utf-8',xml_declaration=True))
         z.write(extract,'Data/Peers.hyper')
         z.write(data,'Data/Peers.csv')
