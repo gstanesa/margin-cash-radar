@@ -1,6 +1,6 @@
 # Margin and Cash Radar | December 18, 2026 | Snowflake review
 
-Gavin is learning Python, dbt, Snowflake and Hex. Explain unfamiliar terms and give him one check he can do himself in each 30–60 minute session. Target January 6, 2027.
+Gavin is learning Python, dbt, Snowflake and Tableau. Explain unfamiliar terms and give him one check he can do himself in each 30–60 minute session. Target January 6, 2027.
 
 ## Question
 
@@ -39,7 +39,7 @@ Use Fastenal’s [September 2025 quarterly filing](https://www.sec.gov/Archives/
 
 ## Later milestones
 
-Compare a simple forecast with actual outcomes using only information available at each forecast date. Export a snapshot for one Hex scenario page and a short management memo. Keep average investment separate from quarter-end balances. Evaluate cached AI extraction of management explanations before attempting a small read-only agent.
+Compare a simple forecast with actual outcomes using only information available at each forecast date. Export a snapshot for the Tableau dashboard and a short management memo. Keep average investment separate from quarter-end balances. Evaluate cached AI extraction of management explanations before attempting a small read-only agent.
 
 ## Roles and handoff
 
@@ -55,6 +55,10 @@ A pattern scan of 59 unique reachable Git blobs before forecast implementation f
 
 ## December 18 portfolio checkpoint
 
-Gavin explained staging, assumptions, leakage, inventory sensitivity and forecast uncertainty. The executive memo, offline page, PNG and import notebook are committed together. Hex trial access is pending. No hosted app or cloud rerun. Local dbt returned 17 successes. The five-control notebook cell executed locally and rendered checks passed at base, 124.46 and 130.91 inventory days. The frozen forecast is unchanged. The seasonal sensitivity gives $89.82M less average investment. On 12 next-quarter cases, flat carry missed by $55.05M versus $127.36M for the model and $106.31M for sales-scaled carry.
+Gavin explained staging, assumptions, leakage, inventory sensitivity and forecast uncertainty. The executive memo, offline page, PNG and import notebook are committed together. Tableau was selected for delivery. No hosted app or cloud rerun. Local dbt returned 17 successes. The five-control notebook cell executed locally and rendered checks passed at base, 124.46 and 130.91 inventory days. The frozen forecast is unchanged. The seasonal sensitivity gives $89.82M less average investment. On 12 next-quarter cases, flat carry missed by $55.05M versus $127.36M for the model and $106.31M for sales-scaled carry.
 
-Next, choose hosting and verify the live controls. Keep cloud access, metering and the Q4 2021 exception open. No stretch features started.
+## December 19 review
+
+Exported Tableau workbook passed the 124.46-day slider check and undo. All reference values stayed fixed. Q3 2026 AR, inventory and AP matched the 10-Q. Recomputed MAEs and four seasonal changes locally. The frozen base is a full-rebound stress case. Only the offline scenario uses directional amber and teal. No cloud run.
+
+Next, publish Tableau Public and verify the link. Keep cloud access, metering and the Q4 2021 exception open. No stretch features started.

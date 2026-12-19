@@ -1,22 +1,25 @@
-# Fastenal Dashboard review
+# Fastenal Dashboard: Reviewer Verification Guide
 
-Open [Fastenal Dashboard.twbx](Fastenal%20Dashboard.twbx) in Tableau Public Desktop. This is the sole review copy. It includes a four-row Hyper extract. [Funding.csv](Funding.csv) provides readable inputs. The formulas below come directly from the packaged workbook.
+Open [`Fastenal Dashboard.twbx`](Fastenal%20Dashboard.twbx) in **Tableau Public Desktop**. This is the single canonical review workbook and contains a static four-row Hyper extract. The separate readable inputs are in [`Funding.csv`](Funding.csv). All parameters and calculated fields below come directly from the packaged workbook. *(Tableau Public web publication is pending.)*
 
-## Check the interaction
+## Interactive Verification Steps
 
-1. At launch confirm sales 2,301.64, gross profit 1,020.26, average working capital 3,066.24, extra funding +146.84 (USD millions) and break-even inventory 130.91 days.
-2. Change only Inventory days to 124.46 and press Return. Expect about −89.82 million extra funding. Check that the three reference bars stay fixed. Undo to reset.
-3. Compare with [inventory scenarios](../outputs/inventory_sensitivity.csv) and [historical errors](../outputs/backtest.csv). The model missed by $127.36M versus $55.05M for flat carry across 12 next-quarter cases. Funding differences are hypothetical. Service impact is unknown.
+1. **Confirm default launch values:** Verify projected sales **$2,301.64M**, gross profit **$1,020.26M**, average working capital **$3,066.24M**, additional funding required **+$146.84M**, and break-even inventory **130.91 days**.
+2. **Test the inventory parameter:** Move only the **Inventory days** slider near **124.46**, then use the small arrows for 0.01-day adjustments. Confirm additional funding updates to approximately **-$89.82M** ($89.82M less average funding required) while the three reference bars remain fixed. Undo each adjustment and check for +$146.84M. Close without saving and reopen to check the default again. The inventory control changes only the first row. The numbered labels preserve the reference order in the packaged extract.
+3. **Cross-check against CSV outputs and backtest reliability:** Compare results with [`outputs/inventory_sensitivity.csv`](../outputs/inventory_sensitivity.csv) and [`outputs/backtest.csv`](../outputs/backtest.csv). Across 12 next-quarter historical cases, the driver-based model averaged **$127.36M** MAE versus **$55.05M** for flat carry-forward. Funding differences are estimated benchmark comparisons, and operational service impact is unknown.
 
-The original slider produced C4E5AE8D. A one-step change and undo worked on the repaired source. Tableau then exported this package and logged dashboard layout on reopen. The exact 124.46 interaction still needs independent confirmation on the exported copy.
+> **Verification status:** The original slider produced error `C4E5AE8D`. On December 19 the exported workbook opened at the full-rebound stress case (+$146.84M). At 124.46 days it displayed $2,829.58M average investment and −$89.82M change. All three reference bars stayed fixed. Undo restored 141.451936 days. Inputs are frozen as of October 20, 2026.
 
-## Parameters and formulas
+## Workbook Parameters & Calculated Fields
 
-- Collection days = 58.823912
-- Sales growth (%) = 13.526727
-- Inventory days = 141.451936
-- Gross margin (%) = 44.32771
-- Payables days = 26.963409
+**Default Parameters**
+- Collection days = `58.823912`
+- Sales growth (%) = `13.526727`
+- Inventory days = `141.451936`
+- Gross margin (%) = `44.32771`
+- Payables days = `26.963409`
+
+**Calculated Fields**
 - `[Cost] = [Sales]-[Profit]`
 - `[DIO] = IF [ReferenceDays]=0 THEN [Parameters].[Inventory] ELSE [ReferenceDays] END`
 - `[Delta] = [Investment]-[CurrentWC]`

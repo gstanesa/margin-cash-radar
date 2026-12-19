@@ -13,3 +13,10 @@ logs/
 *.p8
 *.pem
 .env.*
+
+# Local career materials and desktop artifacts
+/docs/INTERVIEW_PREP.md
+/docs/RESUME_BULLETS.md
+/docs/LINKEDIN_DRAFT.md
+.DS_Store
+*.twbr

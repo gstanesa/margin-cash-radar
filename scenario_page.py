@@ -1,4 +1,4 @@
-"""Build a portable Altair chart, Hex notebook and static snapshot."""
+"""Build a portable Altair chart, notebook and static snapshot."""
 import csv
 import json
 from pathlib import Path
@@ -51,9 +51,9 @@ def rect(x,y,end,height,color):
 text(12,18,'FASTENAL     /     Q4 2026                                      MARGIN & CASH RADAR',13,teal,True)
 text(12,55,'How much funding would growth require?',30,navy,True)
 text(12,86,'Compared with Q3 average trade working capital of $2,919.40M   •   USD millions',15,muted)
-rect(10,107,390,101,'#e3f3ef')
+rect(10,107,390,101,'#eef2f6')
 rect(402,107,790,101,'#eef2f6')
-label(26,132,"datum.delta >= 0 ? 'MORE FUNDING NEEDED' : 'LESS FUNDING NEEDED'",13,teal,True)
+label(26,132,"datum.delta >= 0 ? 'MORE FUNDING NEEDED' : 'LESS FUNDING NEEDED'",13,dict(expr=f"datum.delta >= 0 ? '{amber}' : '{teal}'"),True)
 label(26,174,"'$' + format(abs(datum.delta), ',.2f') + 'M'",34,navy,True)
 text(420,132,'ONE-QUARTER MEAN ABSOLUTE ERROR',13,muted,True)
 text(420,170,f'${mae:.2f}M',29,navy,True)
@@ -70,7 +70,7 @@ for i,(name,d) in enumerate([('Your settings','dio'),('Repeat prior Q4',cases[0]
     label(177,y,"format("+d+",'.2f') + ' d'",14,muted)
     val=f"(datum.delta + ({d}-dio)*datum.cost/92)"
     end=f"450+165*{val}/datum.span"
-    rect(dict(expr=f'min(450,{end})'),y-7,dict(expr=f'max(450,{end})'),14,teal if i==0 else '#86a9b7')
+    rect(dict(expr=f'min(450,{end})'),y-7,dict(expr=f'max(450,{end})'),14,dict(expr=f"{val} >= 0 ? '{amber}' : '{teal}'"))
     label(640,y,"format("+val+",'+,.2f') + 'M'",16,navy,True)
 rect(449,356,451,148,navy)
 text(284,520,'Less funding',12,muted)
