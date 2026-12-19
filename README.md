@@ -1,29 +1,24 @@
-# Margin & Cash Radar: Fastenal Working Capital Analysis
+# Margin & Cash Radar | Fastenal and distributor peers
 
-A financial analytics case study examining **Fastenal's** working capital efficiency, profitability, and Q4 2026 funding requirements using 20 quarters of public SEC filings (Q4 2021 through Q3 2026).
+**How much more money could Fastenal tie up in day-to-day operations as sales grow?** I used 20 quarters of public filings to estimate how much funding goes into inventory and unpaid customer invoices after allowing for supplier credit.
 
-**Core Business Question:** How much additional average trade working capital could Q4 2026 sales growth require if inventory days rebound toward prior-year levels, and how much weight should Finance place on a driver-based forecast?
+**For next quarter, start with Q3’s average working capital.** Across 12 historical forecasts, carrying forward the previous quarter’s average missed by $55.05M on average, compared with $127.36M for the model. I’d use the model to stress-test inventory decisions. If inventory days return to last year’s Q4 level, Fastenal could need **$146.84M more** on average. Check delivery times and product availability before cutting stock.
+
+**Tools** · Python · SQL · Snowflake · dbt · DuckDB · Excel · Tableau · Git/GitHub
 
 [Fastenal Q4 funding dashboard](https://public.tableau.com/app/profile/gavin.stanesa/viz/FastenalDashboard_17977031129100/FastenalQ4funding) · [Compare Fastenal, Grainger and MSC in Tableau](https://public.tableau.com/app/profile/gavin.stanesa/viz/FastenalGraingerandMSCWorkingCapitalandInventory/WorkingcapitalDistributorcomparison)
 
-**Quick Links:** [Executive Memo](MEMO.md) · [Memo PDF](MEMO.pdf) · [Metric definitions](dbt/models/schema.yml) · [Tableau Dashboard (.twbx)](tableau/Fastenal%20Dashboard.twbx) · [Dashboard Verification](tableau/README.md) · [Interactive Scenario Page (HTML)](outputs/scenario.html) · [Forecast Methodology](FORECAST.md) · [Excel Reconciliation](outputs/lesson-05/Fastenal-Completed.xlsx)
+[Executive memo (PDF)](MEMO.pdf) · [Read online](MEMO.md) · [Forecast method](FORECAST.md) · [Peer benchmarks](peers/README.md)
 
-*Offline scenario preview generated in Python. The Tableau workbook is linked above.*
-
-![Fastenal Q4 funding scenarios and historical forecast error](outputs/scenario.png)
-
-> **Interactive preview:** Open [`tableau/Fastenal Dashboard.twbx`](tableau/Fastenal%20Dashboard.twbx) in Tableau Public Desktop, or download [`outputs/scenario.html`](outputs/scenario.html) and open it locally in any browser to test all five driver sliders offline. Try setting Inventory Days to **124.46** to view the seasonal-rise scenario.
+Independent analysis of public SEC filings. No affiliation with Fastenal, Grainger or MSC Industrial.
 
 ## Key Findings at a Glance
 
-**Plan around Q3’s average investment and stress-test a full inventory rebound.** The model’s +$146.84M scenario assumes a 22.55-day increase in inventory days. Across the four available Q3-to-Q4 transitions (2022–2025), the increases were 10.40, 3.74, 12.45 and 5.56 days. Replaying those changes at projected Q4 sales and costs gives −$115.17M to +$6.22M versus Q3. These examples do not bound future outcomes.
+The full rebound would add 22.55 inventory days. In the four previous Q3-to-Q4 transitions, inventory days rose by just 3.74 to 12.45 days. Replaying those increases at projected Q4 costs gives changes of −$115.17M to +$6.22M versus Q3. These examples illustrate why the full rebound is a stress case.
 
-- **Q3 2026 Efficiency Shift:** Fastenal's cash conversion cycle fell **17.82 days** year over year (from **167.34** to **149.52** days), led by a **17.00-day** decline in inventory days (**135.90** to **118.90**).
-- **Hypothetical Funding Benchmarks vs. Actual Growth:** At Q3 2026 operating volume, holding Q3 2025 efficiency ratios constant would have required **$243.41M** more average trade working capital (**$153.49M** using the prior four-quarter mean). These are hypothetical benchmark comparisons, not actual cash savings or cash inflows. Actual average trade working capital **increased $191.15M** year over year to **$2,919.40M** (quarter-end: **$2,946.0M**).
-- **Q4 2026 Funding Scenarios (at 13.53% Base Growth):** Repeating Q4 2025 inventory days (**141.45**) implies **+$146.84M** in additional average funding required. Applying last year's Q3-to-Q4 seasonal rise (**+5.56 days** to **124.46**) implies **$89.82M less** average funding required. Base break-even inventory is **130.91 days** (approximately **$13.93M** per inventory day).
-- **Backtest Reliability:** Across 12 next-quarter historical cases, a simple flat carry-forward benchmark missed by **$55.05M** MAE compared with **$127.36M** MAE for the driver-based model. Finance should anchor near-term planning on the simpler benchmark and use the driver model to stress-test inventory sensitivity.
-
-**Tools & Verification:** Python (SEC EDGAR extraction), Excel (reconciliation), SQL, Snowflake, dbt (3 models, 14 automated tests), Tableau, and Git/GitHub. The original cloud build matched the existing Snowflake view across 20 quarters and eight Excel day values to two decimals. Subsequent benchmark test revisions ran locally only.
+- **Working capital.** Fastenal’s cash conversion cycle shortened by 17.82 days year over year. Inventory days fell by 17, but customers took 1.64 days longer to pay.
+- **Funding comparison.** At Q3 2026 sales and cost volume, Fastenal required **$243.41M less** average trade working capital than the Q3 2025 ratios imply. The difference was $153.49M using the previous four quarters’ average ratios. Actual average investment rose $191.15M to $2,919.40M. Neither estimate measures cash savings.
+- **Try the Q4 dashboard.** Move inventory days from 141.45 to 124.46 to replay last year’s seasonal rise. The scenario moves from $146.84M more funding to $89.82M less versus Q3. Break-even is 130.91 days, holding other inputs fixed.
 
 ## Peer benchmark
 
@@ -50,7 +45,7 @@ MSC’s earlier fiscal close and sales of receivables complicate comparisons of 
 
 Estimated difference in average trade working capital required at Q3 2026 sales and cost volume compared with Q3 2025 ratios:
 
-| Driver | Reduction in average funding vs. benchmark ($M) |
+| Driver | Funding difference ($M) · positive means less required, negative means more |
 |---|---:|
 | Receivables | -43.92 |
 | Inventory | +250.93 |
@@ -93,10 +88,24 @@ Mean absolute errors (MAE) in USD millions across 42 point-in-time historical pr
 
 **Analytical Takeaway:** Inventory had the largest next-quarter error among the three day ratios (**10.60 days**). The backtest does not quantify its share of total funding error. Overlapping multi-quarter observations are dependent, sample sizes vary by horizon, filing cutoffs exclude same-day reports, and no independent restatement archive was available.
 
+## Where to look
+
+- [Python extraction](history.py) and [Excel reconciliation](outputs/lesson-05/Fastenal-Completed.xlsx)
+- [Snowflake SQL](snowflake_metrics.sql) and [comparison query](snowflake_compare.sql)
+- [dbt definitions](dbt/models/schema.yml), [models](dbt/models/) and [tests](dbt/tests/)
+- [Forecast code](forecast.py) and [historical predictions](outputs/backtest.csv)
+- [Q4 Tableau workbook](tableau/Fastenal%20Dashboard.twbx) · [Peer workbook](peers/Distributor%20Comparison.twbx) · [Dashboard checks](tableau/README.md)
+
+### Offline Q4 scenario preview
+
+[Download the interactive HTML](outputs/scenario.html) to change all five assumptions locally. The Python preview below shows the full-rebound stress case.
+
+![Q4 full-rebound stress case and historical forecast error](outputs/scenario.png)
+
 ## Technical Architecture & Local Reproduction
 
 1. **Extraction (`fastenal.py`, `history.py`, `income.py`, `checks.py`):** Pulls 20 quarters of SEC Company Facts (Dec 2021 through Sep 2026), validates `Sales - Cost of Sales = Gross Profit`, derives Q4 as annual minus nine months, and cross-checks standalone quarters against SEC earnings releases.
-2. **Transformation & Testing (`dbt/`):** Three dbt models (`stg_balances`, `stg_income`, `quarterly_metrics`) yield 20 unique quarters, 19 complete cash cycles, and 15 year-over-year comparisons, validated by 14 automated tests.
+2. **Transformation and testing.** The original Fastenal build passed with **3 views and 14 tests** in Snowflake and DuckDB. The expanded [peer build](peers/README.md) passed with **4 views and 17 tests** locally in DuckDB. The peer model and revised funding benchmark checks have only run locally.
 3. **Forecasting & Presentation (`forecast.py`, `scenario_page.py`, `tableau/`):** Python generates 12 scenario rows, 42 historical predictions and the offline page. Tableau uses a separate static extract.
 
 ### Run Locally (DuckDB, No Cloud Credits Required)
@@ -126,8 +135,9 @@ Regenerate the static PNG and offline HTML scenario snapshot (requires `altair==
 ## Known Limitations & Open Items
 
 - **Q4 2021 sales discrepancy ($100,000):** Derived Q4 2021 sales are **$1,531.9M** versus **$1,531.8M** published in the earnings release (gross profit matches at **$712.9M**). Rounding is plausible but unconfirmed; the residual is retained for annual consistency.
-- **Tableau Public** — The published dashboard uses a static October 20, 2026 snapshot. The exported package passed the 124.46-day test and undo in Tableau Public Desktop.
-- **Snowflake operational follow-ups:** Exact cloud credit metering reconciliation and setup of a dedicated narrower Snowflake role with durable local key-pair authentication remain open prior to any future cloud rerun. Never build with ACCOUNTADMIN.
+- **Funding timing.** Average investment cannot establish peak borrowing needs. Q3 ended at $2,946.0M, above the quarterly average of $2,919.40M.
+- **Tableau Public.** Both dashboards use static extracts. The forecast uses October 20 inputs. The peer comparison uses the latest quarter per company in the December 19 snapshot.
+- **Snowflake.** Exact credit reconciliation remains open. Future cloud builds require a limited development role and durable local authentication.
 - **Service-level risk:** Public SEC filings cannot determine safe minimum inventory levels, fill rates, or supplier lead times.
 
 <details>
@@ -135,9 +145,8 @@ Regenerate the static PNG and offline HTML scenario snapshot (requires `altair==
 
 ### Snowflake Cloud Verification (December 18, 2026)
 - Uses the `MARGIN_CASH_RADAR` database with `RAW` and `ANALYTICS` schemas ([`snowflake_metrics.sql`](snowflake_metrics.sql)).
-- All 3 dbt views built and all 14 tests passed in both DuckDB and Snowflake; [`snowflake_compare.sql`](snowflake_compare.sql) confirmed zero differing rows against the unchanged `ANALYTICS` view across 20 quarters, 19 cycles, and 15 YoY comparisons, matching Excel (`C19:D22`) at two decimals.
-- Browser SSO failed and `SYSADMIN` lacked schema creation rights, so the build ran isolated in `DBT_RADAR` under the database owner (`ACCOUNTADMIN`) with no grant changes; the temporary key and local profile were removed afterward.
-- `COMPUTE_WH` (X-Small, 60-second auto-suspend) was confirmed suspended after comparison (minimum estimate of 0.017 compute credits for one X-Small resume assuming [Gen1 pricing](https://docs.snowflake.com/en/user-guide/warehouses-overview); exact metering remains unconfirmed). A 30-second statement timeout applies per query via `dbt/cloud_build.py`.
+- The isolated `DBT_RADAR` build used `ACCOUNTADMIN`. The [comparison query](snowflake_compare.sql) found no differences against `ANALYTICS` across 20 quarters, 19 complete cycles and 15 year-over-year comparisons. Eight Q3 day values matched Excel to two decimals.
+- The temporary key and local profile were removed and the X-Small warehouse was suspended. The [cloud launcher](dbt/cloud_build.py) now rejects administrator roles.
 
 ### Independent SEC Filing & Earnings Release Checks
 
