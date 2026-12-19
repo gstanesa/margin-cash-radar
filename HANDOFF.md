@@ -1,4 +1,10 @@
-# Margin and Cash Radar | December 18, 2026 | Snowflake review
+# Margin & Cash Radar | December 19, 2026
+
+## Current status
+
+Core analysis complete. Tableau is the dashboard. Hex was skipped. The exported workbook passed the exact 124.46-day interaction, fixed reference bars and undo. Both memo pages reproduced from the current Markdown with identical PDF content streams and all 90 decimal values matching. Retain the offline HTML and PNG.
+
+Before another cloud build, provision a narrower role and durable local authentication. Never build with ACCOUNTADMIN. Exact credit reconciliation and the Q4 2021 $100,000 sales discrepancy remain open. Rounding is unconfirmed. Peer companies, AI extraction and an agent are optional only after packaging.
 
 Gavin is learning Python, dbt, Snowflake and Tableau. Explain unfamiliar terms and give him one check he can do himself in each 30–60 minute session. Target January 6, 2027.
 
