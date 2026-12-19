@@ -132,6 +132,6 @@ The Q3 2026 Form 10-Q matches the CSV for net receivables ($1,615.2M), inventory
 - Standalone quarterly checks in `checks.py`: [Q4 2021](https://www.sec.gov/Archives/edgar/data/815556/000081555622000003/ex_99112312021earningsrele.htm) · [Q4 2023](https://www.sec.gov/Archives/edgar/data/815556/000081555624000002/ex_99112312023earningsrele.htm) · [Q3 2025](https://www.sec.gov/Archives/edgar/data/815556/000081555625000116/ex_99109302025earningsrele.htm) · [Q4 2025](https://www.sec.gov/Archives/edgar/data/815556/000081555626000003/ex_99112312025earningsrele.htm)
 
 ### Additional Project Scripts & References
-- `fastenal.py` (`--refresh` with `SEC_USER_AGENT`), `history.py`, `income.py`, `ratios.py` / `ratios.sql` (SQLite verification), `verify_workbook.py`, [`outputs/lesson-05/Fastenal.xlsx`](outputs/lesson-05/Fastenal.xlsx) (template), and [`LEARNING.md`](LEARNING.md) (analytical notes).
+- `fastenal.py` (`--refresh` with `SEC_USER_AGENT`), `history.py`, `income.py`, `ratios.py` / `ratios.sql` (SQLite verification), `verify_workbook.py`, and [`outputs/lesson-05/Fastenal.xlsx`](outputs/lesson-05/Fastenal.xlsx) (template).
 
 </details>
