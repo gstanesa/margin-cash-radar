@@ -67,4 +67,4 @@ Gavin explained staging, assumptions, leakage, inventory sensitivity and forecas
 
 Exported Tableau workbook passed the 124.46-day slider check and undo. All reference values stayed fixed. Q3 2026 AR, inventory and AP matched the 10-Q. Recomputed MAEs and four seasonal changes locally. The frozen base is a full-rebound stress case. Only the offline scenario uses directional amber and teal. No cloud run.
 
-Next, publish Tableau Public and verify the link. Keep cloud access, metering and the Q4 2021 exception open. No stretch features started.
+[Open the live Tableau dashboard](https://public.tableau.com/app/profile/gavin.stanesa/viz/FastenalDashboard_17977031129100/FastenalQ4funding). Published December 19. The clean share URL loaded the inventory control and the $127.36M model and $55.05M flat-carry errors. The exact 124.46 test was on Desktop. Keep cloud access, metering and the Q4 2021 exception open. No stretch features started.

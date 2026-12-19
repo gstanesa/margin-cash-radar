@@ -1,6 +1,6 @@
 # Fastenal Dashboard: Reviewer Verification Guide
 
-Open [`Fastenal Dashboard.twbx`](Fastenal%20Dashboard.twbx) in **Tableau Public Desktop**. This is the single canonical review workbook and contains a static four-row Hyper extract. The separate readable inputs are in [`Funding.csv`](Funding.csv). All parameters and calculated fields below come directly from the packaged workbook. *(Tableau Public web publication is pending.)*
+[Open the live Tableau dashboard](https://public.tableau.com/app/profile/gavin.stanesa/viz/FastenalDashboard_17977031129100/FastenalQ4funding) or open [`Fastenal Dashboard.twbx`](Fastenal%20Dashboard.twbx) in **Tableau Public Desktop**. This is the single canonical review workbook and contains a static four-row Hyper extract. The separate readable inputs are in [`Funding.csv`](Funding.csv). All parameters and calculated fields below come directly from the packaged workbook.
 
 ## Interactive Verification Steps
 

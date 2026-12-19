@@ -4,13 +4,15 @@ A financial analytics case study examining **Fastenal's** working capital effici
 
 **Core Business Question:** How much additional average trade working capital could Q4 2026 sales growth require if inventory days rebound toward prior-year levels, and how much weight should Finance place on a driver-based forecast?
 
+[Open the live Tableau dashboard](https://public.tableau.com/app/profile/gavin.stanesa/viz/FastenalDashboard_17977031129100/FastenalQ4funding)
+
 **Quick Links:** [Executive Memo](MEMO.md) · [Memo PDF](MEMO.pdf) · [Metric definitions](dbt/models/schema.yml) · [Tableau Dashboard (.twbx)](tableau/Fastenal%20Dashboard.twbx) · [Dashboard Verification](tableau/README.md) · [Interactive Scenario Page (HTML)](outputs/scenario.html) · [Forecast Methodology](FORECAST.md) · [Excel Reconciliation](outputs/lesson-05/Fastenal-Completed.xlsx)
 
 *Offline scenario preview generated in Python. The Tableau workbook is linked above.*
 
 ![Fastenal Q4 funding scenarios and historical forecast error](outputs/scenario.png)
 
-> **Interactive preview:** Open [`tableau/Fastenal Dashboard.twbx`](tableau/Fastenal%20Dashboard.twbx) in Tableau Public Desktop *(Tableau Public web publication pending)*, or download [`outputs/scenario.html`](outputs/scenario.html) and open it locally in any browser to test all five driver sliders offline. Try setting Inventory Days to **124.46** to view the seasonal-rise scenario.
+> **Interactive preview:** Open [`tableau/Fastenal Dashboard.twbx`](tableau/Fastenal%20Dashboard.twbx) in Tableau Public Desktop, or download [`outputs/scenario.html`](outputs/scenario.html) and open it locally in any browser to test all five driver sliders offline. Try setting Inventory Days to **124.46** to view the seasonal-rise scenario.
 
 ## Key Findings at a Glance
 
@@ -110,7 +112,7 @@ Regenerate the static PNG and offline HTML scenario snapshot (requires `altair==
 ## Known Limitations & Open Items
 
 - **Q4 2021 sales discrepancy ($100,000):** Derived Q4 2021 sales are **$1,531.9M** versus **$1,531.8M** published in the earnings release (gross profit matches at **$712.9M**). Rounding is plausible but unconfirmed; the residual is retained for annual consistency.
-- **Tableau Public** — Web publication is pending. The exported package passed the 124.46-day test and undo in Tableau Public Desktop.
+- **Tableau Public** — The published dashboard uses a static October 20, 2026 snapshot. The exported package passed the 124.46-day test and undo in Tableau Public Desktop.
 - **Snowflake operational follow-ups:** Exact cloud credit metering reconciliation and setup of a dedicated narrower Snowflake role with durable local key-pair authentication remain open prior to any future cloud rerun. Never build with ACCOUNTADMIN.
 - **Service-level risk:** Public SEC filings cannot determine safe minimum inventory levels, fill rates, or supplier lead times.
 
