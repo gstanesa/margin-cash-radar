@@ -2,7 +2,7 @@
 
 **How much funding could Q4 growth require if inventory days rebound?** At 13.53% growth, repeating Q4 2025 inventory days implies **$146.84M more** average investment. Applying last year’s seasonal rise to the latest inventory days implies **$89.82M less**. Check inventory coverage and service levels before committing funds.
 
-[Executive memo](MEMO.md) · [Download the interactive page](outputs/scenario.html) · [Hex import notebook](outputs/Fastenal.ipynb) · [Forecast method](FORECAST.md)
+[Tableau dashboard](tableau/Fastenal%20Dashboard.twbx) · [Reviewer checks](tableau/README.md) · [Executive memo](MEMO.md) · [Download the interactive page](outputs/scenario.html) · [Hex import notebook](outputs/Fastenal.ipynb) · [Forecast method](FORECAST.md)
 
 ![Fastenal Q4 funding scenarios and historical forecast error](outputs/scenario.png)
 
