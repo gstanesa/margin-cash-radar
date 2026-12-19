@@ -1,4 +1,4 @@
-"""Independent checks for the fixed Fastenal teaching window. Sources in README."""
+"""Independent checks for the Fastenal filing sample. Sources in README."""
 ENDS = [f"{year}-{suffix}" for year in range(2021, 2027)
         for suffix in ("03-31", "06-30", "09-30", "12-31")][3:-1]
 

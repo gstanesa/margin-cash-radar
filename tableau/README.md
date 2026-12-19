@@ -1,12 +1,12 @@
-# Fastenal Dashboard: Reviewer Verification Guide
+# Try the Fastenal Q4 dashboard
 
-[Open the live Tableau dashboard](https://public.tableau.com/app/profile/gavin.stanesa/viz/FastenalDashboard_17977031129100/FastenalQ4funding) or open [`Fastenal Dashboard.twbx`](Fastenal%20Dashboard.twbx) in **Tableau Public Desktop**. This is the single canonical review workbook and contains a static four-row Hyper extract. The separate readable inputs are in [`Funding.csv`](Funding.csv). All parameters and calculated fields below come directly from the packaged workbook.
+[Open the live Tableau dashboard](https://public.tableau.com/app/profile/gavin.stanesa/viz/FastenalDashboard_17977031129100/FastenalQ4funding) or open [`Fastenal Dashboard.twbx`](Fastenal%20Dashboard.twbx) in **Tableau Public Desktop**. The workbook uses a snapshot of four rows. The separate readable inputs are in [`Funding.csv`](Funding.csv). All parameters and calculated fields below come directly from the packaged workbook.
 
-## Interactive Verification Steps
+## What to try
 
 1. **Confirm default launch values:** Verify projected sales **$2,301.64M**, gross profit **$1,020.26M**, average working capital **$3,066.24M**, additional funding required **+$146.84M**, and break-even inventory **130.91 days**.
 2. **Test the inventory parameter:** Move only the **Inventory days** slider near **124.46**, then use the small arrows for 0.01-day adjustments. Confirm additional funding updates to approximately **-$89.82M** ($89.82M less average funding required) while the three reference bars remain fixed. Undo each adjustment and check for +$146.84M. Close without saving and reopen to check the default again. The inventory control changes only the first row. The numbered labels preserve the reference order in the packaged extract.
-3. **Cross-check against CSV outputs and backtest reliability:** Compare results with [`outputs/inventory_sensitivity.csv`](../outputs/inventory_sensitivity.csv) and [`outputs/backtest.csv`](../outputs/backtest.csv). Across 12 next-quarter historical cases, the driver-based model averaged **$127.36M** MAE versus **$55.05M** for flat carry-forward. Funding differences are estimated benchmark comparisons, and operational service impact is unknown.
+3. Compare the results with [`outputs/inventory_sensitivity.csv`](../outputs/inventory_sensitivity.csv) and [`outputs/backtest.csv`](../outputs/backtest.csv). Across 12 next-quarter historical cases, the driver-based model averaged **$127.36M** MAE versus **$55.05M** for flat carry-forward. Funding differences are estimated benchmark comparisons, and operational service impact is unknown.
 
 > **Verification status:** On December 19 the exported workbook opened at the full-rebound stress case (+$146.84M). At 124.46 days it displayed $2,829.58M average investment and −$89.82M change. All three reference bars stayed fixed. Undo restored 141.451936 days. Inputs are frozen as of October 20, 2026.
 

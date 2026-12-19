@@ -4,7 +4,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 from zipfile import ZipFile
 
-book = Path(__file__).resolve().parents[1] / "outputs/lesson-05/Fastenal-Completed.xlsx"
+book = Path(__file__).resolve().parents[1] / "outputs/excel/Fastenal-Completed.xlsx"
 with ZipFile(book) as workbook:
     sheet = ElementTree.fromstring(workbook.read("xl/worksheets/sheet1.xml"))
 cells = {c.get("r"): c for c in sheet.findall(".//{*}c")}

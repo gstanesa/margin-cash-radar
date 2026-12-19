@@ -1,26 +1,29 @@
-# Margin & Cash Radar | Fastenal and distributor peers
+# Margin & Cash Radar | Fastenal, Grainger and MSC
 
-**How much more money could Fastenal tie up in day-to-day operations as sales grow?** I used 20 quarters of public filings to estimate how much funding goes into inventory and unpaid customer invoices after allowing for supplier credit.
+Fastenal’s inventory days fell by 17 in a year. So if sales keep growing, how much more money will Fastenal need to cover inventory and unpaid invoices after supplier credit?
 
-**For next quarter, start with Q3’s average working capital.** Across 12 historical forecasts, carrying forward the previous quarter’s average missed by $55.05M on average, compared with $127.36M for the model. I’d use the model to stress-test inventory decisions. If inventory days return to last year’s Q4 level, Fastenal could need **$146.84M more** on average. Check delivery times and product availability before cutting stock.
+I used 20 quarters of SEC filings to test my forecast against a simpler approach. **Using last quarter’s average worked better for the next quarter.** Across 12 cases, it missed by $55.05M on average. My model missed by $127.36M. I’d use the simpler number to plan and the model to see what happens if inventory builds back up.
 
 **Tools** · Python · SQL · Snowflake · dbt · DuckDB · Excel · Tableau · Git/GitHub
 
-[Fastenal Q4 funding dashboard](https://public.tableau.com/app/profile/gavin.stanesa/viz/FastenalDashboard_17977031129100/FastenalQ4funding) · [Compare Fastenal, Grainger and MSC in Tableau](https://public.tableau.com/app/profile/gavin.stanesa/viz/FastenalGraingerandMSCWorkingCapitalandInventory/WorkingcapitalDistributorcomparison)
+## Try the dashboards
+
+- [Fastenal Q4 funding dashboard](https://public.tableau.com/app/profile/gavin.stanesa/viz/FastenalDashboard_17977031129100/FastenalQ4funding) — Change **Inventory days** from 141.45 to 124.46. The estimate goes from $146.84M more funding than Q3 to $89.82M less.
+- [Compare Fastenal, Grainger and MSC in Tableau](https://public.tableau.com/app/profile/gavin.stanesa/viz/FastenalGraingerandMSCWorkingCapitalandInventory/WorkingcapitalDistributorcomparison) — Move **Inventory days removed** from 5 to 10. Watch Fastenal’s funding estimate change while the three companies’ actual results stay fixed.
+
+Use **Revert** to reset either dashboard. Both run in your browser.
 
 [Executive memo (PDF)](MEMO.pdf) · [Read online](MEMO.md) · [Forecast method](FORECAST.md) · [Peer benchmarks](peers/README.md)
 
 Independent analysis of public SEC filings. No affiliation with Fastenal, Grainger or MSC Industrial.
 
-## Key Findings at a Glance
+## Why I’d watch inventory first
 
-The full rebound would add 22.55 inventory days. In the four previous Q3-to-Q4 transitions, inventory days rose by just 3.74 to 12.45 days. Replaying those increases at projected Q4 costs gives changes of −$115.17M to +$6.22M versus Q3. These examples illustrate why the full rebound is a stress case.
+To get back to last year’s Q4 level, inventory days would have to jump by 22.55. Over the last four years, the increase from Q3 to Q4 was only 3.74 to 12.45 days. At projected Q4 costs, those four changes would put average funding between $115.17M below Q3 and $6.22M above it. That’s why I treat the full rebound as a stress test.
 
-- **Working capital.** Fastenal’s cash conversion cycle shortened by 17.82 days year over year. Inventory days fell by 17, but customers took 1.64 days longer to pay.
-- **Funding comparison.** At Q3 2026 sales and cost volume, Fastenal required **$243.41M less** average trade working capital than the Q3 2025 ratios imply. The difference was $153.49M using the previous four quarters’ average ratios. Actual average investment rose $191.15M to $2,919.40M. Neither estimate measures cash savings.
-- **Try the Q4 dashboard.** Move inventory days from 141.45 to 124.46 to replay last year’s seasonal rise. The scenario moves from $146.84M more funding to $89.82M less versus Q3. Break-even is 130.91 days, holding other inputs fixed.
+At 130.91 inventory days, projected average funding is about even with Q3. I wouldn’t turn that number into a purchasing target without checking how quickly customers can get their orders.
 
-## Peer benchmark
+## How does Fastenal compare?
 
 | Distributor · 2026 quarter end | Gross margin | Inventory days | Cash conversion cycle (days) |
 |---|---:|---:|---:|
@@ -34,7 +37,9 @@ MSC’s earlier fiscal close and sales of receivables complicate comparisons of 
 
 [Explore the 20-quarter comparison, Tableau workbook and sources](peers/README.md)
 
-## Q3 2026 Working Capital Breakdown
+## What changed in Q3 2026?
+
+Fastenal’s cash cycle shortened by 17.82 days even though customers took 1.64 days longer to pay. At Q3 2026 sales and cost volume, Fastenal required $243.41M less average trade working capital than the Q3 2025 ratios imply. Actual average investment still rose $191.15M to $2,919.40M as sales grew.
 
 | Metric | Q3 2025 | Q3 2026 | YoY Change |
 |---|---:|---:|---:|
@@ -43,7 +48,7 @@ MSC’s earlier fiscal close and sales of receivables complicate comparisons of 
 | Payables days (DPO) | 26.17 | 28.63 | +2.46 days |
 | **Cash conversion cycle (CCC)** | **167.34** | **149.52** | **-17.82 days** |
 
-Estimated difference in average trade working capital required at Q3 2026 sales and cost volume compared with Q3 2025 ratios:
+Here’s how the three pieces add up.
 
 | Driver | Funding difference ($M) · positive means less required, negative means more |
 |---|---:|
@@ -86,13 +91,13 @@ Mean absolute errors (MAE) in USD millions across 42 point-in-time historical pr
 | 3 | 10 | 5.31 | 0.52 | 0.66 | 8.79 | 1.19 | 114.98 |
 | 4 | 9 | 6.24 | 0.52 | 0.58 | 8.32 | 1.19 | 108.83 |
 
-**Analytical Takeaway:** Inventory had the largest next-quarter error among the three day ratios (**10.60 days**). The backtest does not quantify its share of total funding error. Overlapping multi-quarter observations are dependent, sample sizes vary by horizon, filing cutoffs exclude same-day reports, and no independent restatement archive was available.
+I missed inventory days by 10.60 days on average, the biggest miss of the three timing measures. That alone doesn’t tell me how much of the dollar error came from inventory. The longer forecasts overlap and use fewer cases, so I wouldn’t conclude that looking further ahead gives better results. I excluded same-day filings and had no independent archive of later revisions.
 
 ## Where to look
 
 [Source data](data/) · [Python scripts](scripts/) · [SQL queries](sql/) · [dbt](dbt/) · [Results](outputs/)
 
-- [Python extraction](scripts/history.py) and [Excel reconciliation](outputs/lesson-05/Fastenal-Completed.xlsx)
+- [Python extraction](scripts/history.py) and [Excel reconciliation](outputs/excel/Fastenal-Completed.xlsx)
 - [Snowflake SQL](sql/snowflake_metrics.sql) and [comparison query](sql/snowflake_compare.sql)
 - [dbt definitions](dbt/models/schema.yml), [models](dbt/models/) and [tests](dbt/tests/)
 - [Forecast code](scripts/forecast.py) and [historical predictions](outputs/backtest.csv)
@@ -157,6 +162,6 @@ The Q3 2026 Form 10-Q matches the CSV for net receivables ($1,615.2M), inventory
 - Standalone quarterly checks in `scripts/checks.py`: [Q4 2021](https://www.sec.gov/Archives/edgar/data/815556/000081555622000003/ex_99112312021earningsrele.htm) · [Q4 2023](https://www.sec.gov/Archives/edgar/data/815556/000081555624000002/ex_99112312023earningsrele.htm) · [Q3 2025](https://www.sec.gov/Archives/edgar/data/815556/000081555625000116/ex_99109302025earningsrele.htm) · [Q4 2025](https://www.sec.gov/Archives/edgar/data/815556/000081555626000003/ex_99112312025earningsrele.htm)
 
 ### Additional Project Scripts & References
-- `scripts/fastenal.py` (`--refresh` with `SEC_USER_AGENT`), `scripts/history.py`, `scripts/income.py`, `scripts/ratios.py` / `sql/ratios.sql` (SQLite verification), `scripts/verify_workbook.py`, and [`outputs/lesson-05/Fastenal.xlsx`](outputs/lesson-05/Fastenal.xlsx) (template).
+- `scripts/fastenal.py` (`--refresh` with `SEC_USER_AGENT`), `scripts/history.py`, `scripts/income.py`, `scripts/ratios.py` / `sql/ratios.sql` (SQLite verification), `scripts/verify_workbook.py`, and [`outputs/excel/Fastenal.xlsx`](outputs/excel/Fastenal.xlsx) (template).
 
 </details>

@@ -6,7 +6,7 @@ Download the HTML and open it locally. Select any of the five measures. The hori
 
 ## Did Fastenal improve relative to peers?
 
-Inventory days fell year over year at all three distributors. Fastenal recorded the largest drop but still held the most inventory relative to daily cost of sales. Its higher gross margin also matters when evaluating the trade-off. Three companies cannot establish an industry trend or a safe inventory target.
+All three companies brought inventory days down. Fastenal had the biggest drop, but still carried the most inventory relative to what it sold at cost. It also had the highest gross margin. I’d want to know how much of that inventory helps customers get parts faster before recommending a cut.
 
 | Latest quarter | Gross margin | Inventory days | Prior-year days | Cash cycle days |
 |---|---:|---:|---:|---:|
