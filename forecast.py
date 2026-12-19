@@ -70,16 +70,33 @@ def run(rows):
                 actual = rows[n + h - 1].copy()
                 assert f['target'] == actual['quarter_end'] and cutoff < actual['filed']
                 actual['growth_pct'] = 100 * (actual['sales_m'] / history[h-5]['sales_m'] - 1)
+                last = history[-1]['average_wc_m']
+                level = actual['average_wc_m']
+                scaled = last * f['sales_m'] / history[-1]['sales_m']
                 errors.append(dict(f, actual_filed=actual['filed'],
+                                   carry_error_m=last-level, scaled_error_m=scaled-level,
+                                   absolute_pct_error=100*abs(f['average_wc_m']-level)/level,
                                    **{k+'_error': f[k]-actual[k] for k in SCORES}))
     assert len(scenarios) == 12 and len(errors) == sum(len(rows)-7-h for h in range(1,5))
+    # Separate post-review sensitivity. Preserve the locked base predictions.
+    base = scenarios[0]
+    seasonal = rows[-1]['dio'] + rows[-4]['dio'] - rows[-5]['dio']
+    daily = (base['sales_m'] - base['gross_profit_m']) / base['days']
+    cases = []
+    for label, dio in [('prior Q4', base['dio']), ('seasonal change', seasonal),
+                       ('hold latest', rows[-1]['dio'])]:
+        change = base['extra_m'] + daily * (dio-base['dio'])
+        cases.append(dict(case=label, dio=dio, extra_m=change))
+    save('inventory_sensitivity', cases)
     save('forecast', scenarios)
     save('backtest', errors)
-    print('Horizon, count, MAE:', *SCORES)
+    print('Horizon, count, MAE:', *SCORES, 'carry_MAE_m scaled_MAE_m model_MAPE_pct')
     for h in range(1, 5):
         group = [e for e in errors if e['horizon'] == h]
         print(h, len(group), *[round(mean(abs(e[k+'_error']) for e in group), 2)
-                               for k in SCORES])
+                               for k in SCORES],
+              *[round(mean(abs(e[k]) for e in group), 2)
+                for k in ('carry_error_m', 'scaled_error_m', 'absolute_pct_error')])
 
 
 if __name__ == '__main__':

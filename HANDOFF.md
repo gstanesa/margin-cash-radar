@@ -25,7 +25,7 @@ COMPUTE_WH was X-Small with 60-second auto-suspend. We confirmed suspension afte
 
 Use roughly $153M to $243M less average funding required. Inventory exceeds the net benefit because collections offset part of it. The four-quarter average inventory days were 130.56 versus 135.90 in Q3 2025. Neither benchmark proves physical turnover improved or cash was saved.
 
-Gavin independently ran the local build with 17 successes. His staging and forecast explain-back is pending.
+Gavin independently ran the local build with 17 successes. Gavin’s revised explain-back is in LEARNING.md.
 
 Fastenal has 20 quarters of balances and income figures through September 2026. Gavin verified September 2025 net working capital by hand. Live SEC extraction and offline replay passed the gross profit identity for all 20 quarters. Q3 sales grew 15.5% year over year versus 19.9% for ending receivables. Management cites larger customers with longer payment terms. This does not establish late payment.
 
@@ -51,4 +51,10 @@ Each update should state what changed, evidence checked, open issues and next ta
 
 Design committed in 809f6ca before scoring. Run `sh run_local.sh`. All three local views and 14 tests passed, including both historical benchmarks and growth-aware counts. The forecast rejected same-day filings. There are 42 overlapping predictions. Next-quarter average WC error averaged $127.36M absolute across 12 cases versus $146.84M projected extra for Q4 2026. See README for driver errors and assumptions. The two historical benchmarks are examples, not limits.
 
-A pattern scan of 59 unique reachable Git blobs before forecast implementation found no matches for checked password, token, private key header or known account ID patterns. Git ignored profiles.yml, .pem and .p8 samples. This is a limited scan. No cloud rerun. The launcher now rejects the three named admin roles and the example defaults to RADAR_DEV. That role and durable authentication still need setup. Never reuse ACCOUNTADMIN for a build. Metering, the Q4 2021 discrepancy and expanding the workbook remain open. Next, review inventory errors and cutoff logic with Gavin before expanding.
+A pattern scan of 59 unique reachable Git blobs before forecast implementation found no matches for checked password, token, private key header or known account ID patterns. Git ignored profiles.yml, .pem and .p8 samples. This is a limited scan. No cloud rerun. The launcher now rejects the three named admin roles and the example defaults to RADAR_DEV. That role and durable authentication still need setup. Never reuse ACCOUNTADMIN for a build. Metering, the Q4 2021 discrepancy and expanding the workbook remain open.
+
+## December 18 portfolio checkpoint
+
+Gavin explained staging, assumptions, leakage, inventory sensitivity and forecast uncertainty. The executive memo, offline page, PNG and import notebook are committed together. Hex trial access is pending. No hosted app or cloud rerun. Local dbt returned 17 successes. The five-control notebook cell executed locally and rendered checks passed at base, 124.46 and 130.91 inventory days. The frozen forecast is unchanged. The seasonal sensitivity gives $89.82M less average investment. On 12 next-quarter cases, flat carry missed by $55.05M versus $127.36M for the model and $106.31M for sales-scaled carry.
+
+Next, choose hosting and verify the live controls. Keep cloud access, metering and the Q4 2021 exception open. No stretch features started.

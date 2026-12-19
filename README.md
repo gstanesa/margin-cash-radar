@@ -1,10 +1,36 @@
-# Margin and Cash Radar
+# Margin & Cash Radar  |  Fastenal
 
-How much additional cash would Fastenal need to support sales growth through inventory and customer credit? The first step is checking one historical quarter by hand before automating the calculation.
+**How much funding could Q4 growth require if inventory days rebound?** At 13.53% growth, repeating Q4 2025 inventory days implies **$146.84M more** average investment. Applying last year’s seasonal rise to the latest inventory days implies **$89.82M less**. Check inventory coverage and service levels before committing funds.
+
+[Executive memo](MEMO.md) · [Download the interactive page](outputs/scenario.html) · [Hex import notebook](outputs/Fastenal.ipynb) · [Forecast method](FORECAST.md)
+
+![Fastenal Q4 funding scenarios and historical forecast error](outputs/scenario.png)
+
+Download the HTML file and open it locally. Five sliders run in the browser without a database, login or AI call. Try 124.46 inventory days. Reload to reset. The notebook is prepared for import, pending Hex access and live verification.
+
+## What to watch
+
+- **Q3 actuals.** Average investment rose $191.15M. At Q3 2026 volume, prior-year ratios imply $243.41M less funding required relative to that benchmark. Using the preceding four quarters’ mean gives $153.49M. These are selected comparisons, not bounds or cash savings.
+- **Growth scenarios.** Downside, base and upside growth of 8.53%, 13.53% and 18.53% imply $11.80M, $146.84M and $281.89M more investment at 141.45 inventory days. These illustrative cases vary growth alone.
+- **Next filing.** Compare actual inventory days with 130.91, the base break-even level. Recalculate with actual daily costs and customer and supplier timing. Service risk is unknown.
+- **Reliability.** Next-quarter mean absolute errors were 10.60 inventory days, 0.91 collection days, 1.08 payable days, 3.16 growth points and 0.46 margin points. Price, mix and timing may explain changes.
+
+## Does the model beat carrying the last average forward?
+
+Mean absolute errors in USD millions. Scaled carry multiplies the prior average by forecast sales divided by the latest quarter’s sales. MAPE averages absolute errors as a percentage of actual average investment.
+
+| Horizon | Cases | Model | Flat carry | Scaled carry | Model MAPE |
+|---|---:|---:|---:|---:|---:|
+| 1 quarter | 12 | 127.36 | 55.05 | 106.31 | 4.96% |
+| 2 quarters | 11 | 121.82 | 94.84 | 130.14 | 4.72% |
+| 3 quarters | 10 | 114.98 | 130.28 | 144.84 | 4.41% |
+| 4 quarters | 9 | 108.83 | 172.63 | 111.88 | 4.12% |
+
+Flat carry wins at one and two quarters. Overlapping forecasts are dependent and samples differ by horizon. Lower errors at longer horizons do not establish better performance. Filing cutoffs exclude same-day reports. No independent revision archive was available.
+
+To regenerate the portfolio files, run `sh run_local.sh`, install `altair==5.5.0` and `vl-convert-python==1.9.0` in the project environment and run `.venv/bin/python scenario_page.py`. The page is a fixed Q4 2026 snapshot.
 
 ## Q3 2026 finding
-
-The two benchmarks imply roughly **$153M to $243M less average funding required** at Q3 2026 volume. Actual average investment rose $191.15M year over year.
 
 Fastenal's cash conversion cycle fell from 167.34 to 149.52 days year over year. Inventory days fell by 17.00, more than offsetting the rise in collection days.
 
