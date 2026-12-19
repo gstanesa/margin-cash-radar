@@ -8,7 +8,7 @@ import json
 import os
 from urllib.request import Request, urlopen
 
-FILE = Path(__file__).with_name("quarterly.csv")
+FILE = Path(__file__).resolve().parents[1] / "data" / "quarterly.csv"
 TAGS = {"receivables": "AccountsReceivableNetCurrent",
         "inventory": "InventoryNet", "payables": "AccountsPayableCurrent"}
 

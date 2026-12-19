@@ -8,8 +8,12 @@ import altair as alt
 import vl_convert as vl
 
 
+ROOT = Path(__file__).resolve().parents[1]
+
+
 def read(name):
-    with open(('' if name=='income' else 'outputs/') + name + '.csv') as f:
+    folder = ROOT / ("data" if name == "income" else "outputs")
+    with (folder / f"{name}.csv").open() as f:
         return list(csv.DictReader(f))
 
 
@@ -87,7 +91,7 @@ spec=dict(width=800,height=665,background='white',padding=16,params=params,
               ('delta','datum.wc-datum.anchor'),('threshold','dpo+(datum.anchor*92-datum.sales*dso)/datum.cost'),
               ('span','max(1,abs(datum.delta),abs(datum.delta+(85-dio)*datum.cost/92),abs(datum.delta+(175-dio)*datum.cost/92))')]])
 chart=alt.LayerChart.from_dict(spec)
-out=Path('outputs')
+out = ROOT / 'outputs'
 out.joinpath('scenario.png').write_bytes(vl.vegalite_to_png(spec, scale=1.5))
 style = """<style>
 body{background:#eef2f6;margin:24px auto;max-width:1180px;font:15px Arial;color:#112e45}

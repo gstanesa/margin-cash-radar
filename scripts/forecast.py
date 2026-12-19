@@ -41,7 +41,7 @@ def predict(history, cutoff, horizon, shift=0):
 
 
 def save(name, rows):
-    with Path(__file__).resolve().parent.joinpath('outputs', name + '.csv').open('w', newline='') as f:
+    with Path(__file__).resolve().parents[1].joinpath('outputs', name + '.csv').open('w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=rows[0].keys(), lineterminator='\n')
         writer.writeheader()
         for row in rows:

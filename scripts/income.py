@@ -9,7 +9,7 @@ from urllib.request import Request, urlopen
 from fastenal import URL
 from checks import check_income
 
-HERE = Path(__file__).parent
+HERE = Path(__file__).resolve().parents[1] / "data"
 OUTPUT = HERE / "income.csv"
 TAGS = {
     "sales": "RevenueFromContractWithCustomerExcludingAssessedTax",

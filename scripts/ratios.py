@@ -4,12 +4,12 @@ import sqlite3
 from pathlib import Path
 from checks import check_income
 
-here = Path(__file__).parent
+root = Path(__file__).resolve().parents[1]
 db = sqlite3.connect(":memory:")
 
 
 def load(table, filename, columns):
-    with (here / filename).open() as source:
+    with (root / "data" / filename).open() as source:
         rows = list(csv.DictReader(source))
     # A primary key prevents a duplicate quarter from multiplying the join.
     db.execute(f"CREATE TABLE {table} (date TEXT PRIMARY KEY, accn TEXT, {columns})")
@@ -23,7 +23,7 @@ def load(table, filename, columns):
 balances = load("balances", "quarterly.csv", "receivables INTEGER, inventory INTEGER, payables INTEGER")
 income = load("income", "income.csv", "start TEXT, sales INTEGER, cost_of_sales INTEGER, gross_profit INTEGER")
 check_income(income, balances)
-results = db.execute((here / "ratios.sql").read_text()).fetchall()
+results = db.execute((root / "sql" / "ratios.sql").read_text()).fetchall()
 if len(results) != len(balances) or sum(row[-1] is not None for row in results) != 19:
     raise ValueError("Expected 20 matched quarters and 19 complete cash cycles")
 print("Quarter      Margin %      DSO      DIO      DPO      CCC")

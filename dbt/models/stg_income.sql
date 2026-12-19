@@ -6,7 +6,7 @@ select cast(date as date) as quarter_end, cast(accn as varchar) as filing_id,
        cast(cost_of_sales as decimal(20,0)) as cost_of_sales,
        cast(gross_profit as decimal(20,0)) as gross_profit
 {% if target.type == 'duckdb' %}
-from read_csv_auto('../income.csv')
+from read_csv_auto('../data/income.csv')
 {% else %}
 from {{ source('raw', 'income') }}
 {% endif %}

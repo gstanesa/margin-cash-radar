@@ -90,10 +90,12 @@ Mean absolute errors (MAE) in USD millions across 42 point-in-time historical pr
 
 ## Where to look
 
-- [Python extraction](history.py) and [Excel reconciliation](outputs/lesson-05/Fastenal-Completed.xlsx)
-- [Snowflake SQL](snowflake_metrics.sql) and [comparison query](snowflake_compare.sql)
+[Source data](data/) · [Python scripts](scripts/) · [SQL queries](sql/) · [dbt](dbt/) · [Results](outputs/)
+
+- [Python extraction](scripts/history.py) and [Excel reconciliation](outputs/lesson-05/Fastenal-Completed.xlsx)
+- [Snowflake SQL](sql/snowflake_metrics.sql) and [comparison query](sql/snowflake_compare.sql)
 - [dbt definitions](dbt/models/schema.yml), [models](dbt/models/) and [tests](dbt/tests/)
-- [Forecast code](forecast.py) and [historical predictions](outputs/backtest.csv)
+- [Forecast code](scripts/forecast.py) and [historical predictions](outputs/backtest.csv)
 - [Q4 Tableau workbook](tableau/Fastenal%20Dashboard.twbx) · [Peer workbook](peers/Distributor%20Comparison.twbx) · [Dashboard checks](tableau/README.md)
 
 ### Offline Q4 scenario preview
@@ -104,16 +106,16 @@ Mean absolute errors (MAE) in USD millions across 42 point-in-time historical pr
 
 ## Technical Architecture & Local Reproduction
 
-1. **Extraction (`fastenal.py`, `history.py`, `income.py`, `checks.py`):** Pulls 20 quarters of SEC Company Facts (Dec 2021 through Sep 2026), validates `Sales - Cost of Sales = Gross Profit`, derives Q4 as annual minus nine months, and cross-checks standalone quarters against SEC earnings releases.
+1. **Extraction (`scripts/fastenal.py`, `scripts/history.py`, `scripts/income.py`, `scripts/checks.py`):** Pulls 20 quarters of SEC Company Facts (Dec 2021 through Sep 2026), validates `Sales - Cost of Sales = Gross Profit`, derives Q4 as annual minus nine months, and cross-checks standalone quarters against SEC earnings releases.
 2. **Transformation and testing.** The original Fastenal build passed with **3 views and 14 tests** in Snowflake and DuckDB. The expanded [peer build](peers/README.md) passed with **4 views and 17 tests** locally in DuckDB. The peer model and revised funding benchmark checks have only run locally.
-3. **Forecasting & Presentation (`forecast.py`, `scenario_page.py`, `tableau/`):** Python generates 12 scenario rows, 42 historical predictions and the offline page. Tableau uses a separate static extract.
+3. **Forecasting & Presentation (`scripts/forecast.py`, `scripts/scenario_page.py`, `tableau/`):** Python generates 12 scenario rows, 42 historical predictions and the offline page. Tableau uses a separate static extract.
 
 ### Run Locally (DuckDB, No Cloud Credits Required)
 
 ```sh
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r dbt/requirements.txt
-.venv/bin/python verify_workbook.py
+.venv/bin/python scripts/verify_workbook.py
 cd dbt
 cp -n profiles.example.yml profiles.yml
 ../.venv/bin/dbt build --profiles-dir . --target local
@@ -129,7 +131,7 @@ sh run_local.sh
 Regenerate the static PNG and offline HTML scenario snapshot (requires `altair==5.5.0` and `vl-convert-python==1.9.0` in `.venv`):
 
 ```sh
-.venv/bin/python scenario_page.py
+.venv/bin/python scripts/scenario_page.py
 ```
 
 ## Known Limitations & Open Items
@@ -144,17 +146,17 @@ Regenerate the static PNG and offline HTML scenario snapshot (requires `altair==
 <summary><strong>Technical Appendix: Snowflake Verification & SEC Source Links</strong></summary>
 
 ### Snowflake Cloud Verification (December 18, 2026)
-- Uses the `MARGIN_CASH_RADAR` database with `RAW` and `ANALYTICS` schemas ([`snowflake_metrics.sql`](snowflake_metrics.sql)).
-- The isolated `DBT_RADAR` build used `ACCOUNTADMIN`. The [comparison query](snowflake_compare.sql) found no differences against `ANALYTICS` across 20 quarters, 19 complete cycles and 15 year-over-year comparisons. Eight Q3 day values matched Excel to two decimals.
+- Uses the `MARGIN_CASH_RADAR` database with `RAW` and `ANALYTICS` schemas ([`sql/snowflake_metrics.sql`](sql/snowflake_metrics.sql)).
+- The isolated `DBT_RADAR` build used `ACCOUNTADMIN`. The [comparison query](sql/snowflake_compare.sql) found no differences against `ANALYTICS` across 20 quarters, 19 complete cycles and 15 year-over-year comparisons. Eight Q3 day values matched Excel to two decimals.
 - The temporary key and local profile were removed and the X-Small warehouse was suspended. The [cloud launcher](dbt/cloud_build.py) now rejects administrator roles.
 
 ### Independent SEC Filing & Earnings Release Checks
 
 The Q3 2026 Form 10-Q matches the CSV for net receivables ($1,615.2M), inventory ($1,776.6M) and payables ($445.8M). Their quarter-end net is $2,946.0M.
 - [Q3 2025 10-Q](https://www.sec.gov/Archives/edgar/data/815556/000081555625000119/fast-20250930.htm) · [Q3 2026 10-Q](https://www.sec.gov/Archives/edgar/data/815556/000081555626000049/fast-20260930.htm)
-- Standalone quarterly checks in `checks.py`: [Q4 2021](https://www.sec.gov/Archives/edgar/data/815556/000081555622000003/ex_99112312021earningsrele.htm) · [Q4 2023](https://www.sec.gov/Archives/edgar/data/815556/000081555624000002/ex_99112312023earningsrele.htm) · [Q3 2025](https://www.sec.gov/Archives/edgar/data/815556/000081555625000116/ex_99109302025earningsrele.htm) · [Q4 2025](https://www.sec.gov/Archives/edgar/data/815556/000081555626000003/ex_99112312025earningsrele.htm)
+- Standalone quarterly checks in `scripts/checks.py`: [Q4 2021](https://www.sec.gov/Archives/edgar/data/815556/000081555622000003/ex_99112312021earningsrele.htm) · [Q4 2023](https://www.sec.gov/Archives/edgar/data/815556/000081555624000002/ex_99112312023earningsrele.htm) · [Q3 2025](https://www.sec.gov/Archives/edgar/data/815556/000081555625000116/ex_99109302025earningsrele.htm) · [Q4 2025](https://www.sec.gov/Archives/edgar/data/815556/000081555626000003/ex_99112312025earningsrele.htm)
 
 ### Additional Project Scripts & References
-- `fastenal.py` (`--refresh` with `SEC_USER_AGENT`), `history.py`, `income.py`, `ratios.py` / `ratios.sql` (SQLite verification), `verify_workbook.py`, and [`outputs/lesson-05/Fastenal.xlsx`](outputs/lesson-05/Fastenal.xlsx) (template).
+- `scripts/fastenal.py` (`--refresh` with `SEC_USER_AGENT`), `scripts/history.py`, `scripts/income.py`, `scripts/ratios.py` / `sql/ratios.sql` (SQLite verification), `scripts/verify_workbook.py`, and [`outputs/lesson-05/Fastenal.xlsx`](outputs/lesson-05/Fastenal.xlsx) (template).
 
 </details>

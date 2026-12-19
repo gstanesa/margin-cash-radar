@@ -8,7 +8,7 @@ from urllib.request import Request, urlopen
 URL = "https://data.sec.gov/api/xbrl/companyfacts/CIK0000815556.json"
 DATE = "2025-09-30"
 FILING = "0000815556-25-000119"
-SNAPSHOT = Path(__file__).with_name("fastenal_q3_2025.json")
+SNAPSHOT = Path(__file__).resolve().parents[1] / "data" / "fastenal_q3_2025.json"
 
 
 def fetch_balances():

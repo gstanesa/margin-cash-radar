@@ -1,4 +1,4 @@
--- Load quarterly.csv as RAW.BALANCES and income.csv as RAW.INCOME.
+-- Load data/quarterly.csv as RAW.BALANCES and data/income.csv as RAW.INCOME.
 -- Rename start to quarter_start during import. Amounts are whole USD.
 CREATE OR REPLACE VIEW MARGIN_CASH_RADAR.ANALYTICS.QUARTERLY_METRICS AS
 WITH averages AS (
