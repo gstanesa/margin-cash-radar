@@ -1,6 +1,6 @@
 # Fastenal, Grainger and MSC Industrial
 
-[Interactive comparison](comparison.html) · [Quarterly metrics](metrics.csv) · [Filing IDs and inputs](filings.csv)
+[Live Tableau comparison](https://public.tableau.com/app/profile/gavin.stanesa/viz/FastenalGraingerandMSCWorkingCapitalandInventory/WorkingcapitalDistributorcomparison) · [20-quarter trends](comparison.html) · [Quarterly metrics](metrics.csv) · [Filing IDs and inputs](filings.csv)
 
 Download the HTML and open it locally. Select any of the five measures. The horizontal axis uses actual period ends. Figures reflect filings available December 19, 2026. This historical comparison is separate from the October 20 Fastenal forecast.
 
@@ -28,7 +28,7 @@ To reconstruct inputs, set SEC_USER_AGENT locally to a descriptive name and cont
 
 ## Tableau inventory scenario
 
-Download [Distributor Comparison.twbx](Distributor%20Comparison.twbx) and open it in Tableau Desktop. The embedded extract holds the latest quarter for each company. The charts stay fixed while **Inventory days removed** changes the Fastenal scenario.
+Open the live dashboard above or download [Distributor Comparison.twbx](Distributor%20Comparison.twbx) and open it in Tableau Desktop. The embedded extract holds the latest quarter for each company. The charts stay fixed while **Inventory days removed** changes the Fastenal scenario.
 
 At Fastenal’s Q3 2026 volume, **one inventory day represents $14.77M** ($1,358.6M of cost of sales divided by 92 days). The Q4 forecast uses projected cost of sales of $1,281.38M over 92 days, or **$13.93M per day**.
 

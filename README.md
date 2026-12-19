@@ -4,7 +4,7 @@ A financial analytics case study examining **Fastenal's** working capital effici
 
 **Core Business Question:** How much additional average trade working capital could Q4 2026 sales growth require if inventory days rebound toward prior-year levels, and how much weight should Finance place on a driver-based forecast?
 
-[Open the live Tableau dashboard](https://public.tableau.com/app/profile/gavin.stanesa/viz/FastenalDashboard_17977031129100/FastenalQ4funding)
+[Fastenal Q4 funding dashboard](https://public.tableau.com/app/profile/gavin.stanesa/viz/FastenalDashboard_17977031129100/FastenalQ4funding) · [Compare Fastenal, Grainger and MSC in Tableau](https://public.tableau.com/app/profile/gavin.stanesa/viz/FastenalGraingerandMSCWorkingCapitalandInventory/WorkingcapitalDistributorcomparison)
 
 **Quick Links:** [Executive Memo](MEMO.md) · [Memo PDF](MEMO.pdf) · [Metric definitions](dbt/models/schema.yml) · [Tableau Dashboard (.twbx)](tableau/Fastenal%20Dashboard.twbx) · [Dashboard Verification](tableau/README.md) · [Interactive Scenario Page (HTML)](outputs/scenario.html) · [Forecast Methodology](FORECAST.md) · [Excel Reconciliation](outputs/lesson-05/Fastenal-Completed.xlsx)
 
